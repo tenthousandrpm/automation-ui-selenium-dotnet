@@ -1,0 +1,21 @@
+{
+  "name": "AutomationUISelenium",
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {}
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-dotnettools.csharp",
+        "ms-dotnettools.csdevkit",
+        "streetsidesoftware.code-spell-checker",
+        "cucumber.cucumber-official",
+        "Anthropic.claude-code"
+      ]
+    }
+  },
+  "postCreateCommand": "dotnet restore src/AutomationUISelenium/AutomationUISelenium.csproj"
+}

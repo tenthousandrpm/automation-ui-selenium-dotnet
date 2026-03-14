@@ -1,0 +1,19 @@
+using System;
+using OpenQA.Selenium;
+using OpenQA.Selenium.Support.UI;
+
+namespace AutomationUISelenium.Pages;
+
+public abstract class BasePage
+{
+    protected readonly IWebDriver Driver;
+    protected readonly WebDriverWait Wait;
+
+    protected BasePage(IWebDriver driver)
+    {
+        Driver = driver;
+        Wait = new WebDriverWait(driver, TimeSpan.FromSeconds(10));
+    }
+
+    public string Title => Driver.Title;
+}
