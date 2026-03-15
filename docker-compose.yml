@@ -12,3 +12,6 @@ services:
       - chrome
     environment:
       - SELENIUM_HUB=http://chrome:4444/wd/hub
+      - REPORTS_DIR=/app/reports
+    volumes:
+      - ./reports:/app/reports
