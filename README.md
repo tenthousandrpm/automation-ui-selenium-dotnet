@@ -1,4 +1,3 @@
-automation-ui-selenium-dotnet
 A C#/.NET 8.0 Selenium UI automation framework using the Page Object Model pattern with MSTest.
 
 **Structure**
@@ -46,7 +45,3 @@ VNC on port 5901 lets you watch the Chrome browser during Docker runs.
 .devcontainer/ provides a VS Code dev container with Chrome pre-installed, so you can run tests locally inside the container too — no local Chrome needed.
 
 VNC on port 5901 lets you watch the Chrome browser during Docker runs.
-
-**Dev Environment**
-
-.devcontainer/ provides a VS Code dev container with Chrome pre-installed, so you can run tests locally inside the container too — no local Chrome needed.
