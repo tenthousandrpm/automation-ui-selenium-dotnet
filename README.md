@@ -2,7 +2,7 @@ A C#/.NET 8.0 Selenium UI automation framework using the Page Object Model patte
 
 **Structure**
 
-src/AutomationUISelenium/
+```src/AutomationUISelenium/
 ├── Pages/
 │   ├── BasePage.cs       # Abstract base with IWebDriver + WebDriverWait (10s timeout)
 │   └── ExamplePage.cs    # Concrete page object (NavigateTo, etc.)
@@ -11,6 +11,7 @@ src/AutomationUISelenium/
     ├── BaseTest.cs        # Setup/teardown: Setup/teardown: creates WebDriver, logs pass/fail, captures screenshot on failure
     ├── ExampleTests.cs    # Concrete tests extending BaseTest
     └── ReportManager.cs # Static holder for ExtentReports instance and ThreadLocal test nodes
+```
 
 **Key Patterns**
 
