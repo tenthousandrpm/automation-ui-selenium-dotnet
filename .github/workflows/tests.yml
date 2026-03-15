@@ -1,0 +1,22 @@
+name: UI Tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Run tests
+        run: docker compose up --build --exit-code-from tests
+
+      - name: Upload report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: extent-report
+          path: reports/
