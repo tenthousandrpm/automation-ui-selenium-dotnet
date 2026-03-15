@@ -8,8 +8,10 @@ src/AutomationUISelenium/
 │   ├── BasePage.cs       # Abstract base with IWebDriver + WebDriverWait (10s timeout)
 │   └── ExamplePage.cs    # Concrete page object (NavigateTo, etc.)
 └── Tests/
-    ├── BaseTest.cs        # Setup/teardown: creates WebDriver, quits after each test
-    └── ExampleTests.cs    # Concrete tests extending BaseTest
+    ├── AssemblySetup.cs # Initializes and flushes the ExtentReports instance once per run
+    ├── BaseTest.cs        # Setup/teardown: Setup/teardown: creates WebDriver, logs pass/fail, captures screenshot on failure
+    ├── ExampleTests.cs    # Concrete tests extending BaseTest
+    └── ReportManager.cs # Static holder for ExtentReports instance and ThreadLocal test nodes
 
 **Key Patterns**
 
@@ -21,7 +23,9 @@ src/AutomationUISelenium/
     · If not set → uses local ChromeDriver
 Chrome options --no-sandbox and --disable-dev-shm-usage are applied for container compatibility.
 
-3. Docker Compose orchestration — docker-compose.yml runs two services:
+3. ExtentReports — After each test, BaseTest logs the outcome to an HTML report via ReportManager. On failure, a base64 screenshot is automatically embedded. The report path is controlled by the REPORTS_DIR env var, defaulting to the binary folder when running locally.
+
+4. Docker Compose orchestration — docker-compose.yml runs two services:
 
     · chrome: selenium/standalone-chrome-debug on port 4445 (+ VNC on 5901 for visual debugging)
     · tests: builds from Dockerfile, sets SELENIUM_HUB=http://chrome:4444/wd/hub, runs dotnet test
@@ -33,6 +37,13 @@ Local
 
 Docker
     docker-compose up
+
+Report available at reports/index.html after the run.
+VNC on port 5901 lets you watch the Chrome browser during Docker runs.
+
+**Dev Environment**
+
+.devcontainer/ provides a VS Code dev container with Chrome pre-installed, so you can run tests locally inside the container too — no local Chrome needed.
 
 VNC on port 5901 lets you watch the Chrome browser during Docker runs.
 
