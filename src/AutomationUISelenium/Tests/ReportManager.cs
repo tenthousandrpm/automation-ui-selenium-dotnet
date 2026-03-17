@@ -1,6 +1,7 @@
 using System;
 using System.IO;
 using System.Threading;
+using AutomationUISelenium.Config;
 using AventStack.ExtentReports;
 using AventStack.ExtentReports.Reporter;
 
@@ -15,8 +16,9 @@ public static class ReportManager
 
     public static void Initialize()
     {
-        var reportsDir = Environment.GetEnvironmentVariable("REPORTS_DIR")
-            ?? Path.Combine(AppContext.BaseDirectory, "Reports");
+        var reportsDir = Path.IsPathRooted(Settings.Current.ReportsDir)
+            ? Settings.Current.ReportsDir
+            : Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, Settings.Current.ReportsDir));
         var reportPath = Path.Combine(reportsDir, "index.html");
         Directory.CreateDirectory(Path.GetDirectoryName(reportPath)!);
 

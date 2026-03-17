@@ -1,6 +1,7 @@
 using System;
 using AventStack.ExtentReports;
 using AventStack.ExtentReports.Model;
+using AutomationUISelenium.Config;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using OpenQA.Selenium;
 using OpenQA.Selenium.Chrome;
@@ -19,12 +20,13 @@ public abstract class BaseTest
         ReportManager.CreateTest(TestContext.TestName);
 
         var options = new ChromeOptions();
+        if (Settings.Current.Headless)
+            options.AddArgument("--headless");
         options.AddArgument("--no-sandbox");
         options.AddArgument("--disable-dev-shm-usage");
 
-        var seleniumHub = Environment.GetEnvironmentVariable("SELENIUM_HUB");
-        Driver = seleniumHub is not null
-            ? new OpenQA.Selenium.Remote.RemoteWebDriver(new Uri(seleniumHub), options)
+        Driver = Settings.Current.SeleniumHub is not null
+            ? new OpenQA.Selenium.Remote.RemoteWebDriver(new Uri(Settings.Current.SeleniumHub), options)
             : new ChromeDriver(options);
     }
 

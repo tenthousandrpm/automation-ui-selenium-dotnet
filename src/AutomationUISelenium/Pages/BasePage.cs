@@ -1,4 +1,5 @@
 using System;
+using AutomationUISelenium.Config;
 using OpenQA.Selenium;
 using OpenQA.Selenium.Support.UI;
 
@@ -12,7 +13,7 @@ public abstract class BasePage
     protected BasePage(IWebDriver driver)
     {
         Driver = driver;
-        Wait = new WebDriverWait(driver, TimeSpan.FromSeconds(10));
+        Wait = new WebDriverWait(driver, TimeSpan.FromSeconds(Settings.Current.TimeoutSeconds));
     }
 
     public string Title => Driver.Title;
