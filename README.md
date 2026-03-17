@@ -2,6 +2,7 @@ A C#/.NET 8.0 Selenium UI automation framework using the Page Object Model patte
 
 **Structure**
 
+```
 src/AutomationUISelenium/
 ├── Config/
 │   ├── Settings.cs           # Static config accessor (appsettings.json → appsettings.local.json → env vars)
@@ -16,6 +17,7 @@ src/AutomationUISelenium/
 │   └── ReportManager.cs      # Static holder for ExtentReports instance and ThreadLocal test nodes
 ├── appsettings.json          # Default config values (committed)
 └── appsettings.local.json    # Personal overrides (gitignored)
+```
 
 **Key Patterns**
 
