@@ -24,31 +24,45 @@ src/AutomationUISelenium/
 1. Page Object Model — Each page is a class. BasePage.cs holds the IWebDriver instance and WebDriverWait. Page classes encapsulate interactions so tests stay clean.
 
 2. Configuration management — Settings are loaded in priority order:
+
     · appsettings.json (defaults, committed to repo)
+
     · appsettings.local.json (personal overrides, gitignored)
+
     · Environment variables (highest priority, used by CI/Docker)
 
-3. BaseTest handles driver lifecycle — BaseTest.cs reads SeleniumHub from config:
+4. BaseTest handles driver lifecycle — BaseTest.cs reads SeleniumHub from config:
+
     · If set → uses RemoteWebDriver (Docker/Selenium Grid)
+
     · If not set → uses local ChromeDriver
+
     · Headless mode is controlled by the Headless config value (default: true)
-    Chrome options --no-sandbox and --disable-dev-shm-usage are applied for container compatibility.
 
-4. ExtentReports — After each test, BaseTest logs the outcome to an HTML report via ReportManager. On failure, a base64 screenshot is automatically embedded. The report path is controlled by the ReportsDir config value.
+   Chrome options --no-sandbox and --disable-dev-shm-usage are applied for container compatibility.
 
-5. Docker Compose orchestration — docker-compose.yml runs two services:
+5. ExtentReports — After each test, BaseTest logs the outcome to an HTML report via ReportManager. On failure, a base64 screenshot is automatically embedded. The report path is controlled by the ReportsDir config value.
+
+6. Docker Compose orchestration — docker-compose.yml runs two services:
+
     · chrome: selenium/standalone-chrome on port 4445 (+ VNC on 5901 for visual debugging)
+
     · tests: builds from Dockerfile, sets SELENIUMHUB=http://chrome:4444/wd/hub, runs dotnet test
 
 **Execution**
 
 Docker (full run)
+
     · docker compose up --build
+
 Report available at reports/index.html after the run.
 
 VS Code (two terminals)
+
     · Terminal 1:  docker compose up chrome
+
     · Terminal 2:  dotnet test src/AutomationUISelenium/AutomationUISelenium.csproj
+
 VNC on port 5901 lets you watch the Chrome browser during runs.
 
 **Configuration**
