@@ -8,6 +8,7 @@ namespace AutomationUISelenium.Tests;
 public class ExampleTests : BaseTest
 {
     [TestMethod]
+    [TestCategory("Smoke")]
     public void HomepageLoads()
     {
         var page = new ExamplePage(Driver);
