@@ -43,14 +43,12 @@ src/AutomationUISelenium/
 **Execution**
 
 Docker (full run)
-    docker compose up --build
-
+    · docker compose up --build
 Report available at reports/index.html after the run.
 
 VS Code (two terminals)
-    Terminal 1:  docker compose up chrome
-    Terminal 2:  dotnet test src/AutomationUISelenium/AutomationUISelenium.csproj
-
+    · Terminal 1:  docker compose up chrome
+    · Terminal 2:  dotnet test src/AutomationUISelenium/AutomationUISelenium.csproj
 VNC on port 5901 lets you watch the Chrome browser during runs.
 
 **Configuration**
