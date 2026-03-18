@@ -11,8 +11,12 @@ jobs:
     steps:
       - uses: actions/checkout@v5
 
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0'
+
       - name: Run tests
-        run: docker compose up --build --exit-code-from tests
+        run: dotnet test src/AutomationUISelenium/AutomationUISelenium.csproj
 
       - name: Upload report
         if: always()
