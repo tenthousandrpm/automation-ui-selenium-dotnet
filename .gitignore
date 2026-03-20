@@ -4,3 +4,4 @@ obj/
 reports/*
 !reports/.gitkeep
 appsettings.local.json
+summary.md

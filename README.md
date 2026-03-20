@@ -8,12 +8,13 @@ src/AutomationUISelenium/
 │   ├── Settings.cs           # Static config accessor (appsettings.json → appsettings.local.json → env vars)
 │   └── TestSettings.cs       # Typed config POCO (BaseUrl, Headless, TimeoutSeconds, SeleniumHub, ReportsDir)
 ├── Pages/
-│   ├── BasePage.cs           # Abstract base with IWebDriver + WebDriverWait (timeout from config)
-│   └── ExamplePage.cs        # Concrete page object (NavigateTo, etc.)
+│   ├── BasePage.cs           # Abstract base: IWebDriver, WebDriverWait, NavigateTo, Title
+│   ├── HomePage.cs           # the-internet.herokuapp.com homepage
+│   └── LoginPage.cs          # Form Authentication page (login form interactions)
 ├── Tests/
 │   ├── AssemblySetup.cs      # Initializes and flushes the ExtentReports instance once per run
 │   ├── BaseTest.cs           # Setup/teardown: creates WebDriver, logs pass/fail, captures screenshot on failure
-│   ├── ExampleTests.cs       # Concrete tests extending BaseTest
+│   ├── LoginTests.cs         # Login via Form Authentication test
 │   └── ReportManager.cs      # Static holder for ExtentReports instance and ThreadLocal test nodes
 ├── appsettings.json          # Default config values (committed)
 └── appsettings.local.json    # Personal overrides (gitignored)
@@ -21,7 +22,7 @@ src/AutomationUISelenium/
 
 **Key Patterns**
 
-1. Page Object Model — Each page is a class. BasePage.cs holds the IWebDriver instance and WebDriverWait. Page classes encapsulate interactions so tests stay clean.
+1. Page Object Model — Each page is a class. BasePage.cs holds the IWebDriver instance, WebDriverWait, and NavigateTo. Page classes encapsulate interactions so tests stay clean. Page methods that cause navigation return the next page object.
 
 2. Configuration management — Settings are loaded in priority order:
 
