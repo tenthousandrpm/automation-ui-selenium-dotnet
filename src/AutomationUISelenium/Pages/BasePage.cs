@@ -16,5 +16,7 @@ public abstract class BasePage
         Wait = new WebDriverWait(driver, TimeSpan.FromSeconds(Settings.Current.TimeoutSeconds));
     }
 
+    public void NavigateTo(string url) => Driver.Navigate().GoToUrl(url);
+
     public string Title => Driver.Title;
 }
