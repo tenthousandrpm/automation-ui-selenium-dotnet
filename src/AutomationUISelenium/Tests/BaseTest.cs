@@ -5,6 +5,8 @@ using AutomationUISelenium.Config;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using OpenQA.Selenium;
 using OpenQA.Selenium.Chrome;
+using OpenQA.Selenium.Edge;
+using OpenQA.Selenium.Firefox;
 
 namespace AutomationUISelenium.Tests;
 
@@ -18,16 +20,54 @@ public abstract class BaseTest
     public void SetUp()
     {
         ReportManager.CreateTest(TestContext.TestName);
+        Driver = CreateDriver();
+    }
 
+    private IWebDriver CreateDriver()
+    {
+        var browser = Settings.Current.Browser.ToLowerInvariant();
+        var hub = Settings.Current.SeleniumHub;
+
+        return browser switch
+        {
+            "firefox" => hub is not null
+                ? new OpenQA.Selenium.Remote.RemoteWebDriver(new Uri(hub), BuildFirefoxOptions())
+                : new FirefoxDriver(BuildFirefoxOptions()),
+            "edge" => hub is not null
+                ? new OpenQA.Selenium.Remote.RemoteWebDriver(new Uri(hub), BuildEdgeOptions())
+                : new EdgeDriver(BuildEdgeOptions()),
+            _ => hub is not null
+                ? new OpenQA.Selenium.Remote.RemoteWebDriver(new Uri(hub), BuildChromeOptions())
+                : new ChromeDriver(BuildChromeOptions()),
+        };
+    }
+
+    private ChromeOptions BuildChromeOptions()
+    {
         var options = new ChromeOptions();
         if (Settings.Current.Headless)
             options.AddArgument("--headless");
         options.AddArgument("--no-sandbox");
         options.AddArgument("--disable-dev-shm-usage");
+        return options;
+    }
 
-        Driver = Settings.Current.SeleniumHub is not null
-            ? new OpenQA.Selenium.Remote.RemoteWebDriver(new Uri(Settings.Current.SeleniumHub), options)
-            : new ChromeDriver(options);
+    private FirefoxOptions BuildFirefoxOptions()
+    {
+        var options = new FirefoxOptions();
+        if (Settings.Current.Headless)
+            options.AddArgument("--headless");
+        return options;
+    }
+
+    private EdgeOptions BuildEdgeOptions()
+    {
+        var options = new EdgeOptions();
+        if (Settings.Current.Headless)
+            options.AddArgument("--headless");
+        options.AddArgument("--no-sandbox");
+        options.AddArgument("--disable-dev-shm-usage");
+        return options;
     }
 
     [TestCleanup]

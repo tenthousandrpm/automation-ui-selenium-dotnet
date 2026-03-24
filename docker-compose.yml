@@ -13,13 +13,39 @@ services:
       timeout: 5s
       retries: 5
 
+  firefox:
+    image: selenium/standalone-firefox:latest
+    ports:
+      - "4446:4444"
+      - "5902:5900"
+    shm_size: 2gb
+    environment:
+      - SE_VNC_NO_PASSWORD=1
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:4444/wd/hub/status"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  edge:
+    image: selenium/standalone-edge:latest
+    ports:
+      - "4447:4444"
+      - "5903:5900"
+    shm_size: 2gb
+    environment:
+      - SE_VNC_NO_PASSWORD=1
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:4444/wd/hub/status"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
   tests:
     build: .
-    depends_on:
-      chrome:
-        condition: service_healthy
     environment:
-      - SELENIUMHUB=http://chrome:4444/wd/hub
+      - BROWSER=${BROWSER:-chrome}
+      - SELENIUMHUB=http://${BROWSER:-chrome}:4444/wd/hub
       - REPORTSDIR=/app/reports
     volumes:
       - ./reports:/app/reports

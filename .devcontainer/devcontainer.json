@@ -13,7 +13,8 @@
         "ms-dotnettools.csdevkit",
         "streetsidesoftware.code-spell-checker",
         "cucumber.cucumber-official",
-        "Anthropic.claude-code"
+        "Anthropic.claude-code",
+        "ms-vscode.makefile-tools"
       ]
     }
   },
