@@ -1,4 +1,4 @@
-A C#/.NET 8.0 Selenium UI automation framework using the Page Object Model pattern with MSTest.
+A C#/.NET 8.0 Selenium UI automation framework using the Page Object Model pattern with MSTest. Supports Chrome, Firefox, and Edge — locally or via Docker.
 
 **Structure**
 
@@ -6,7 +6,7 @@ A C#/.NET 8.0 Selenium UI automation framework using the Page Object Model patte
 src/AutomationUISelenium/
 ├── Config/
 │   ├── Settings.cs           # Static config accessor (appsettings.json → appsettings.local.json → env vars)
-│   └── TestSettings.cs       # Typed config POCO (BaseUrl, Headless, TimeoutSeconds, SeleniumHub, ReportsDir)
+│   └── TestSettings.cs       # Typed config POCO (BaseUrl, Browser, Headless, TimeoutSeconds, SeleniumHub, ReportsDir)
 ├── Pages/
 │   ├── BasePage.cs           # Abstract base: IWebDriver, WebDriverWait, NavigateTo, Title
 │   ├── HomePage.cs           # the-internet.herokuapp.com homepage
@@ -32,39 +32,39 @@ src/AutomationUISelenium/
 
     · Environment variables (highest priority, used by CI/Docker)
 
-4. BaseTest handles driver lifecycle — BaseTest.cs reads SeleniumHub from config:
+3. BaseTest handles driver lifecycle — BaseTest.cs reads Browser and SeleniumHub from config:
 
-    · If set → uses RemoteWebDriver (Docker/Selenium Grid)
+    · Browser selects chrome, firefox, or edge
 
-    · If not set → uses local ChromeDriver
+    · If SeleniumHub is set → uses RemoteWebDriver (Docker/Selenium Grid)
+
+    · If not set → uses local driver
 
     · Headless mode is controlled by the Headless config value (default: true)
 
-   Chrome options --no-sandbox and --disable-dev-shm-usage are applied for container compatibility.
+4. ExtentReports — After each test, BaseTest logs the outcome to an HTML report via ReportManager. On failure, a base64 screenshot is automatically embedded. The report path is controlled by the ReportsDir config value.
 
-5. ExtentReports — After each test, BaseTest logs the outcome to an HTML report via ReportManager. On failure, a base64 screenshot is automatically embedded. The report path is controlled by the ReportsDir config value.
-
-6. Docker Compose orchestration — docker-compose.yml runs two services:
-
-    · chrome: selenium/standalone-chrome on port 4445 (+ VNC on 5901 for visual debugging)
-
-    · tests: builds from Dockerfile, sets SELENIUMHUB=http://chrome:4444/wd/hub, runs dotnet test
+5. Docker Compose orchestration — docker-compose.yml runs browser containers (Chrome, Firefox, Edge) and a tests container that connects via SELENIUMHUB.
 
 **Execution**
 
-Docker (full run)
+Local (requires local browser drivers)
 
-    · docker compose up --build
+    · make test                               # Chrome only
+    · make test BROWSERS="chrome firefox edge"   # All browsers
 
-Report available at reports/index.html after the run.
+Docker
 
-VS Code (two terminals)
+    · make test-docker                               # Chrome only
+    · make test-docker BROWSERS="chrome firefox edge"   # All browsers
 
-    · Terminal 1:  docker compose up chrome
+Spins up the browser container, runs the tests, then stops the container. Report available at reports/index.html after the run.
 
-    · Terminal 2:  dotnet test src/AutomationUISelenium/AutomationUISelenium.csproj
+VNC ports to watch the browser live (no password required):
 
-VNC on port 5901 lets you watch the Chrome browser during runs.
+    · Chrome:  localhost:5901
+    · Firefox: localhost:5902
+    · Edge:    localhost:5903
 
 **Configuration**
 
@@ -72,11 +72,15 @@ To override settings locally, create appsettings.local.json (gitignored):
 
     {
       "Headless": false,
-      "SeleniumHub": "http://localhost:4445/wd/hub"
+      "Browser": "firefox"
     }
 
-Individual settings can also be overridden via environment variables (e.g. HEADLESS=false).
+Individual settings can also be overridden via environment variables (e.g. BROWSER=edge).
 
 **Dev Environment**
 
-.devcontainer/ provides a VS Code dev container with Chrome and Docker-in-Docker pre-installed.
+.devcontainer/ provides a VS Code dev container with Chrome, Make, and Docker-in-Docker pre-installed.
+
+**CI**
+
+GitHub Actions runs `make test-docker BROWSERS="chrome firefox edge"` on every push and uploads the ExtentReports HTML as a build artifact.

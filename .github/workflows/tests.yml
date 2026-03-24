@@ -2,7 +2,6 @@ name: UI Tests
 
 on:
   push:
-  pull_request:
 
 jobs:
   test:
@@ -11,12 +10,8 @@ jobs:
     steps:
       - uses: actions/checkout@v5
 
-      - uses: actions/setup-dotnet@v4
-        with:
-          dotnet-version: '8.0'
-
       - name: Run tests
-        run: dotnet test src/AutomationUISelenium/AutomationUISelenium.csproj
+        run: make test-docker BROWSERS="chrome firefox edge"
 
       - name: Upload report
         if: always()
