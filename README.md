@@ -1,5 +1,17 @@
 A C#/.NET 8.0 Selenium UI automation framework using the Page Object Model pattern with MSTest. Supports Chrome, Firefox, and Edge — locally or via Docker.
 
+**Features**
+
+- Page Object Model pattern
+- Multi-browser support: Chrome, Firefox, Edge
+- Local and Docker execution via `make`
+- Layered config: `appsettings.json` → `appsettings.local.json` → env vars
+- HTML test reports with automatic screenshot capture on failure (ExtentReports)
+- Selenium Grid via Docker Compose
+- VNC support for live browser observation
+- Dev container for zero-setup onboarding
+- GitHub Actions CI
+
 **Structure**
 
 ```
