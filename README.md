@@ -23,15 +23,19 @@ src/AutomationUISelenium/
 ├── Pages/
 │   ├── BasePage.cs           # Abstract base: IWebDriver, WebDriverWait, NavigateTo, Title
 │   ├── HomePage.cs           # the-internet.herokuapp.com homepage
-│   └── LoginPage.cs          # Form Authentication page (login form interactions)
+│   ├── LoginPage.cs          # Form Authentication page (login form interactions)
+│   ├── StatusCodesPage.cs    # Status codes listing page (links to individual codes)
+│   └── StatusCodePage.cs     # Individual status code result page
 ├── Workflows/
 │   ├── BaseWorkflow.cs       # Abstract base: holds IWebDriver, inherited by all workflows
-│   └── AuthWorkflow.cs       # Login flow: home → form authentication → secure area
+│   ├── AuthWorkflow.cs       # Login flow: home → form authentication → secure area
+│   └── StatusCodeWorkflow.cs # Status code flow: home → status codes → specific code
 ├── Tests/
 │   ├── AssemblySetup.cs          # Initializes and flushes the ExtentReports instance once per run
 │   ├── BaseTest.cs               # Setup/teardown: creates WebDriver, logs pass/fail, captures screenshot on failure
 │   ├── LoginTests.cs             # Login via Form Authentication test
 │   ├── ReportManager.cs          # Static holder for ExtentReports instance and ThreadLocal test nodes
+│   ├── StatusCodeTests.cs        # Data-driven status code navigation tests (200, 301, 404, 500)
 │   └── TestExecutionContext.cs   # Per-test context: driver, page/workflow factories, data store
 ├── appsettings.json          # Default config values (committed)
 └── appsettings.local.json    # Personal overrides (gitignored)
@@ -59,7 +63,7 @@ src/AutomationUISelenium/
 
     · If not set → uses local driver
 
-    · Headless mode is controlled by the Headless config value (default: true)
+    · Headless mode is controlled by the Headless config value (default: false)
 
 5. TestExecutionContext — Created per test by BaseTest, giving each test its own isolated context. Provides:
 
@@ -86,7 +90,7 @@ Docker
     · make test-docker                               # Chrome only
     · make test-docker BROWSERS="chrome firefox edge"   # All browsers
 
-Spins up the browser container, runs the tests, then stops the container. Report available at reports/index.html after the run.
+Spins up the browser container, runs the tests, then tears it down. Report available at reports/index.html after the run.
 
 VNC ports to watch the browser live (no password required):
 
@@ -96,14 +100,17 @@ VNC ports to watch the browser live (no password required):
 
 **Configuration**
 
-To override settings locally, create appsettings.local.json (gitignored):
+Settings are applied in priority order — environment variables win over appsettings.local.json, which wins over appsettings.json.
+
+appsettings.json holds the defaults for all runs. To override locally, create appsettings.local.json (gitignored):
 
     {
-      "Headless": false,
       "Browser": "firefox"
     }
 
 Individual settings can also be overridden via environment variables (e.g. BROWSER=edge).
+
+Headless mode defaults to false (browser visible). Docker Compose overrides this via the HEADLESS environment variable — false locally so the browser is visible via VNC, and true in CI.
 
 **Dev Environment**
 
