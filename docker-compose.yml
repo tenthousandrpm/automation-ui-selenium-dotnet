@@ -47,5 +47,6 @@ services:
       - BROWSER=${BROWSER:-chrome}
       - SELENIUMHUB=http://${BROWSER:-chrome}:4444/wd/hub
       - REPORTSDIR=/app/reports
+      - HEADLESS=${HEADLESS:-false}
     volumes:
       - ./reports:/app/reports
