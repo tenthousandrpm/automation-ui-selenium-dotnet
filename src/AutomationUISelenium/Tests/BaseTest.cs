@@ -12,7 +12,7 @@ namespace AutomationUISelenium.Tests;
 
 public abstract class BaseTest
 {
-    protected IWebDriver Driver = null!;
+    protected TestExecutionContext Context = null!;
 
     public TestContext TestContext { get; set; } = null!;
 
@@ -20,7 +20,7 @@ public abstract class BaseTest
     public void SetUp()
     {
         ReportManager.CreateTest(TestContext.TestName);
-        Driver = CreateDriver();
+        Context = new TestExecutionContext(TestContext.TestName, CreateDriver());
     }
 
     private IWebDriver CreateDriver()
@@ -77,7 +77,7 @@ public abstract class BaseTest
 
         if (TestContext.CurrentTestOutcome == UnitTestOutcome.Failed)
         {
-            if (Driver is ITakesScreenshot screenshotter)
+            if (Context.Driver is ITakesScreenshot screenshotter)
             {
                 var base64 = screenshotter.GetScreenshot().AsBase64EncodedString;
                 test.Fail("Test failed",
@@ -93,6 +93,6 @@ public abstract class BaseTest
             test.Pass(TestContext.TestName);
         }
 
-        Driver.Quit();
+        Context.Dispose();
     }
 }

@@ -2,7 +2,7 @@ A C#/.NET 8.0 Selenium UI automation framework using the Page Object Model patte
 
 **Features**
 
-- Page Object Model pattern
+- Page Object Model pattern with workflow layer
 - Multi-browser support: Chrome, Firefox, Edge
 - Local and Docker execution via `make`
 - Layered config: `appsettings.json` → `appsettings.local.json` → env vars
@@ -11,6 +11,7 @@ A C#/.NET 8.0 Selenium UI automation framework using the Page Object Model patte
 - VNC support for live browser observation
 - Dev container for zero-setup onboarding
 - GitHub Actions CI
+- Per-test context with dependency injection (TestExecutionContext)
 
 **Structure**
 
@@ -23,11 +24,15 @@ src/AutomationUISelenium/
 │   ├── BasePage.cs           # Abstract base: IWebDriver, WebDriverWait, NavigateTo, Title
 │   ├── HomePage.cs           # the-internet.herokuapp.com homepage
 │   └── LoginPage.cs          # Form Authentication page (login form interactions)
+├── Workflows/
+│   ├── BaseWorkflow.cs       # Abstract base: holds IWebDriver, inherited by all workflows
+│   └── AuthWorkflow.cs       # Login flow: home → form authentication → secure area
 ├── Tests/
-│   ├── AssemblySetup.cs      # Initializes and flushes the ExtentReports instance once per run
-│   ├── BaseTest.cs           # Setup/teardown: creates WebDriver, logs pass/fail, captures screenshot on failure
-│   ├── LoginTests.cs         # Login via Form Authentication test
-│   └── ReportManager.cs      # Static holder for ExtentReports instance and ThreadLocal test nodes
+│   ├── AssemblySetup.cs          # Initializes and flushes the ExtentReports instance once per run
+│   ├── BaseTest.cs               # Setup/teardown: creates WebDriver, logs pass/fail, captures screenshot on failure
+│   ├── LoginTests.cs             # Login via Form Authentication test
+│   ├── ReportManager.cs          # Static holder for ExtentReports instance and ThreadLocal test nodes
+│   └── TestExecutionContext.cs   # Per-test context: driver, page/workflow factories, data store
 ├── appsettings.json          # Default config values (committed)
 └── appsettings.local.json    # Personal overrides (gitignored)
 ```
@@ -36,7 +41,9 @@ src/AutomationUISelenium/
 
 1. Page Object Model — Each page is a class. BasePage.cs holds the IWebDriver instance, WebDriverWait, and NavigateTo. Page classes encapsulate interactions so tests stay clean. Page methods that cause navigation return the next page object.
 
-2. Configuration management — Settings are loaded in priority order:
+2. Workflow layer — Workflows sit above pages and encapsulate multi-step user flows (e.g. navigating to the login page, entering credentials, submitting the form). Tests call a single workflow method instead of orchestrating page objects directly, keeping test methods short and readable. Instantiate via Context.GetWorkflow<T>().
+
+3. Configuration management — Settings are loaded in priority order:
 
     · appsettings.json (defaults, committed to repo)
 
@@ -44,7 +51,7 @@ src/AutomationUISelenium/
 
     · Environment variables (highest priority, used by CI/Docker)
 
-3. BaseTest handles driver lifecycle — BaseTest.cs reads Browser and SeleniumHub from config:
+4. BaseTest handles driver lifecycle — BaseTest.cs reads Browser and SeleniumHub from config:
 
     · Browser selects chrome, firefox, or edge
 
@@ -54,9 +61,18 @@ src/AutomationUISelenium/
 
     · Headless mode is controlled by the Headless config value (default: true)
 
-4. ExtentReports — After each test, BaseTest logs the outcome to an HTML report via ReportManager. On failure, a base64 screenshot is automatically embedded. The report path is controlled by the ReportsDir config value.
+5. TestExecutionContext — Created per test by BaseTest, giving each test its own isolated context. Provides:
 
-5. Docker Compose orchestration — docker-compose.yml runs browser containers (Chrome, Firefox, Edge) and a tests container that connects via SELENIUMHUB.
+    · Context.GetPage<T>()         # Instantiate a page object
+    · Context.GetWorkflow<T>()     # Instantiate a workflow
+    · Context.Data["key"]          # Pass data between steps within a test
+    · Context.Report               # Log to the ExtentReports test node
+
+    Pages and workflows are resolved via a DI container (Microsoft.Extensions.DependencyInjection) scoped to the test. Adding a new shared dependency (e.g. a logger) means registering it once in TestExecutionContext — all pages and workflows that declare it in their constructor receive it automatically.
+
+6. ExtentReports — After each test, BaseTest logs the outcome to an HTML report via ReportManager. On failure, a base64 screenshot is automatically embedded. The report path is controlled by the ReportsDir config value.
+
+7. Docker Compose orchestration — docker-compose.yml runs browser containers (Chrome, Firefox, Edge) and a tests container that connects via SELENIUMHUB.
 
 **Execution**
 

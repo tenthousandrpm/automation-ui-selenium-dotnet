@@ -9,7 +9,7 @@ public class LoginTests : BaseTest
     [TestMethod]
     public void LoginViaFormAuthentication()
     {
-        var securePage = new AuthWorkflow(Driver).Login("tomsmith", "SuperSecretPassword!");
+        var securePage = Context.GetWorkflow<AuthWorkflow>().Login("tomsmith", "SuperSecretPassword!");
 
         StringAssert.Contains(securePage.CurrentUrl, "/secure");
         StringAssert.Contains(securePage.GetFlashMessage(), "You logged into a secure area!");
