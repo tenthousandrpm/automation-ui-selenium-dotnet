@@ -10,7 +10,7 @@ public class SecurePage : BasePage
 
     public SecurePage(IWebDriver driver) : base(driver)
     {
-        Wait.Until(ExpectedConditions.UrlContains("/secure"));
+        Wait.Until(ExpectedConditions.ElementIsVisible(_logoutButton));
     }
 
     public string GetFlashMessage()
