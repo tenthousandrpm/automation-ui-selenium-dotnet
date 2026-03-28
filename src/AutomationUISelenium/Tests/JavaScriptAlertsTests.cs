@@ -7,6 +7,16 @@ namespace AutomationUISelenium.Tests;
 public class JavaScriptAlertsTests : BaseTest
 {
     [TestMethod]
+    public void AcceptingAlertShowsSuccessMessage()
+    {
+        var page = Context.GetWorkflow<JavaScriptAlertsWorkflow>().NavigateTo();
+
+        page.AcceptAlert();
+
+        Assert.AreEqual("You successfully clicked an alert", page.GetResult());
+    }
+
+    [TestMethod]
     public void AcceptingConfirmShowsOkMessage()
     {
         var page = Context.GetWorkflow<JavaScriptAlertsWorkflow>().NavigateTo();
