@@ -23,19 +23,34 @@ src/AutomationUISelenium/
 ├── Pages/
 │   ├── BasePage.cs           # Abstract base: IWebDriver, WebDriverWait, NavigateTo, Title
 │   ├── HomePage.cs           # the-internet.herokuapp.com homepage
-│   ├── LoginPage.cs          # Form Authentication page (login form interactions)
-│   ├── StatusCodesPage.cs    # Status codes listing page (links to individual codes)
-│   ├── StatusCodePage.cs     # Individual status code result page
-│   └── DropdownPage.cs       # Dropdown page (select element interactions)
+│   ├── LoginPage.cs           # Form Authentication page (login form interactions)
+│   ├── StatusCodesPage.cs     # Status codes listing page (links to individual codes)
+│   ├── StatusCodePage.cs      # Individual status code result page
+│   ├── DropdownPage.cs        # Dropdown page (select element interactions)
+│   ├── CheckboxesPage.cs      # Checkboxes page (toggle and state verification)
+│   ├── KeyPressesPage.cs      # Key Presses page (keyboard input and result detection)
+│   ├── BrokenImagesPage.cs    # Broken Images page (naturalWidth JS check per image)
+│   ├── HoversPage.cs          # Hovers page (Actions-based hover, caption reveal)
+│   └── ChallengingDomPage.cs  # Challenging DOM page (class-based locators, table assertions)
 ├── Workflows/
-│   ├── BaseWorkflow.cs       # Abstract base: holds IWebDriver, inherited by all workflows
-│   ├── AuthWorkflow.cs       # Login flow: home → form authentication → secure area
-│   ├── StatusCodeWorkflow.cs # Status code flow: home → status codes → specific code
-│   └── DropdownWorkflow.cs   # Dropdown flow: home → dropdown page
+│   ├── BaseWorkflow.cs            # Abstract base: holds IWebDriver, inherited by all workflows
+│   ├── AuthWorkflow.cs            # Login flow: home → form authentication → secure area
+│   ├── StatusCodeWorkflow.cs      # Status code flow: home → status codes → specific code
+│   ├── DropdownWorkflow.cs        # Dropdown flow: home → dropdown page
+│   ├── CheckboxesWorkflow.cs      # Checkboxes flow: home → checkboxes page
+│   ├── KeyPressesWorkflow.cs      # Key Presses flow: home → key presses page
+│   ├── BrokenImagesWorkflow.cs    # Broken Images flow: home → broken images page
+│   ├── HoversWorkflow.cs          # Hovers flow: home → hovers page
+│   └── ChallengingDomWorkflow.cs  # Challenging DOM flow: home → challenging dom page
 ├── Tests/
 │   ├── AssemblySetup.cs          # Initializes and flushes the ExtentReports instance once per run
 │   ├── BaseTest.cs               # Setup/teardown: creates WebDriver, logs pass/fail, captures screenshot on failure
+│   ├── BrokenImagesTests.cs      # Validates broken and valid image detection via JS naturalWidth
+│   ├── ChallengingDomTests.cs    # Buttons by class, table headers, row action links
+│   ├── CheckboxesTests.cs        # Data-driven toggle and state verification (checkboxes 1 and 2)
 │   ├── DropdownTests.cs          # Data-driven dropdown selection tests (Option 1, 2, 3)
+│   ├── HoversTests.cs            # Data-driven hover reveal tests (users 1, 2, 3)
+│   ├── KeyPressesTests.cs        # Data-driven keyboard input and result detection (a, b, c)
 │   ├── LoginTests.cs             # Login via Form Authentication test
 │   ├── ReportManager.cs          # Static holder for ExtentReports instance and ThreadLocal test nodes
 │   ├── StatusCodeTests.cs        # Data-driven status code navigation tests (200, 301, 404, 500)
