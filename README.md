@@ -30,8 +30,13 @@ src/AutomationUISelenium/
 │   ├── CheckboxesPage.cs      # Checkboxes page (toggle and state verification)
 │   ├── KeyPressesPage.cs      # Key Presses page (keyboard input and result detection)
 │   ├── BrokenImagesPage.cs    # Broken Images page (naturalWidth JS check per image)
-│   ├── HoversPage.cs          # Hovers page (Actions-based hover, caption reveal)
-│   └── ChallengingDomPage.cs  # Challenging DOM page (class-based locators, table assertions)
+│   ├── HoversPage.cs               # Hovers page (Actions-based hover, caption reveal)
+│   ├── ChallengingDomPage.cs       # Challenging DOM page (class-based locators, table assertions)
+│   ├── HorizontalSliderPage.cs     # Horizontal Slider page (keyboard-based slider control)
+│   ├── ContextMenuPage.cs          # Context Menu page (right-click, alert handling)
+│   ├── SortableDataTablesPage.cs   # Sortable Data Tables page (header/row lookup by column)
+│   ├── NotificationMessagesPage.cs # Notification Messages page (flash message text)
+│   └── AddRemoveElementsPage.cs    # Add/Remove Elements page (dynamic element count)
 ├── Workflows/
 │   ├── BaseWorkflow.cs            # Abstract base: holds IWebDriver, inherited by all workflows
 │   ├── AuthWorkflow.cs            # Login flow: home → form authentication → secure area
@@ -40,8 +45,13 @@ src/AutomationUISelenium/
 │   ├── CheckboxesWorkflow.cs      # Checkboxes flow: home → checkboxes page
 │   ├── KeyPressesWorkflow.cs      # Key Presses flow: home → key presses page
 │   ├── BrokenImagesWorkflow.cs    # Broken Images flow: home → broken images page
-│   ├── HoversWorkflow.cs          # Hovers flow: home → hovers page
-│   └── ChallengingDomWorkflow.cs  # Challenging DOM flow: home → challenging dom page
+│   ├── HoversWorkflow.cs               # Hovers flow: home → hovers page
+│   ├── ChallengingDomWorkflow.cs       # Challenging DOM flow: home → challenging dom page
+│   ├── HorizontalSliderWorkflow.cs     # Horizontal Slider flow: home → slider page
+│   ├── ContextMenuWorkflow.cs          # Context Menu flow: home → context menu page
+│   ├── SortableDataTablesWorkflow.cs   # Sortable Data Tables flow: home → tables page
+│   ├── NotificationMessagesWorkflow.cs # Notification Messages flow: home → notifications page
+│   └── AddRemoveElementsWorkflow.cs    # Add/Remove Elements flow: home → add/remove page
 ├── Tests/
 │   ├── AssemblySetup.cs          # Initializes and flushes the ExtentReports instance once per run
 │   ├── BaseTest.cs               # Setup/teardown: creates WebDriver, logs pass/fail, captures screenshot on failure
@@ -51,6 +61,11 @@ src/AutomationUISelenium/
 │   ├── DropdownTests.cs          # Data-driven dropdown selection tests (Option 1, 2, 3)
 │   ├── HoversTests.cs            # Data-driven hover reveal tests (users 1, 2, 3)
 │   ├── KeyPressesTests.cs        # Data-driven keyboard input and result detection (a, b, c)
+│   ├── HorizontalSliderTests.cs  # Data-driven slider value tests (0.5, 2.0, 5.0)
+│   ├── ContextMenuTests.cs       # Right-click context menu and alert text verification
+│   ├── SortableDataTablesTests.cs # Table row lookup and column value verification
+│   ├── NotificationMessagesTests.cs # Flash message content verification
+│   ├── AddRemoveElementsTests.cs # Data-driven add/remove element count tests (1, 3, 5)
 │   ├── LoginTests.cs             # Login via Form Authentication test
 │   ├── ReportManager.cs          # Static holder for ExtentReports instance and ThreadLocal test nodes
 │   ├── StatusCodeTests.cs        # Data-driven status code navigation tests (200, 301, 404, 500)
