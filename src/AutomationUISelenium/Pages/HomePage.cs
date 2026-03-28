@@ -18,6 +18,10 @@ public class HomePage : BasePage
     private readonly By _sortableDataTablesLink = By.LinkText("Sortable Data Tables");
     private readonly By _notificationMessagesLink = By.LinkText("Notification Messages");
     private readonly By _addRemoveElementsLink = By.LinkText("Add/Remove Elements");
+    private readonly By _fileUploadLink = By.LinkText("File Upload");
+    private readonly By _nestedFramesLink = By.LinkText("Nested Frames");
+    private readonly By _multipleWindowsLink = By.LinkText("Multiple Windows");
+    private readonly By _javaScriptAlertsLink = By.LinkText("JavaScript Alerts");
 
     public HomePage(IWebDriver driver) : base(driver) { }
 
@@ -97,5 +101,29 @@ public class HomePage : BasePage
     {
         Wait.Until(ExpectedConditions.ElementToBeClickable(_addRemoveElementsLink)).Click();
         return new AddRemoveElementsPage(Driver);
+    }
+
+    public FileUploadPage ClickFileUploadLink()
+    {
+        Wait.Until(ExpectedConditions.ElementToBeClickable(_fileUploadLink)).Click();
+        return new FileUploadPage(Driver);
+    }
+
+    public NestedFramesPage ClickNestedFramesLink()
+    {
+        Wait.Until(ExpectedConditions.ElementToBeClickable(_nestedFramesLink)).Click();
+        return new NestedFramesPage(Driver);
+    }
+
+    public MultipleWindowsPage ClickMultipleWindowsLink()
+    {
+        Wait.Until(ExpectedConditions.ElementToBeClickable(_multipleWindowsLink)).Click();
+        return new MultipleWindowsPage(Driver);
+    }
+
+    public JavaScriptAlertsPage ClickJavaScriptAlertsLink()
+    {
+        Wait.Until(ExpectedConditions.ElementToBeClickable(_javaScriptAlertsLink)).Click();
+        return new JavaScriptAlertsPage(Driver);
     }
 }

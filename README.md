@@ -36,7 +36,11 @@ src/AutomationUISelenium/
 │   ├── ContextMenuPage.cs          # Context Menu page (right-click, alert handling)
 │   ├── SortableDataTablesPage.cs   # Sortable Data Tables page (header/row lookup by column)
 │   ├── NotificationMessagesPage.cs # Notification Messages page (flash message text)
-│   └── AddRemoveElementsPage.cs    # Add/Remove Elements page (dynamic element count)
+│   ├── AddRemoveElementsPage.cs    # Add/Remove Elements page (dynamic element count)
+│   ├── FileUploadPage.cs           # File Upload page (input type=file via SendKeys)
+│   ├── NestedFramesPage.cs         # Nested Frames page (frame chain switching, body text)
+│   ├── MultipleWindowsPage.cs      # Multiple Windows page (window handle switching)
+│   └── JavaScriptAlertsPage.cs     # JavaScript Alerts page (prompt, confirm accept/dismiss)
 ├── Workflows/
 │   ├── BaseWorkflow.cs            # Abstract base: holds IWebDriver, inherited by all workflows
 │   ├── AuthWorkflow.cs            # Login flow: home → form authentication → secure area
@@ -51,7 +55,11 @@ src/AutomationUISelenium/
 │   ├── ContextMenuWorkflow.cs          # Context Menu flow: home → context menu page
 │   ├── SortableDataTablesWorkflow.cs   # Sortable Data Tables flow: home → tables page
 │   ├── NotificationMessagesWorkflow.cs # Notification Messages flow: home → notifications page
-│   └── AddRemoveElementsWorkflow.cs    # Add/Remove Elements flow: home → add/remove page
+│   ├── AddRemoveElementsWorkflow.cs    # Add/Remove Elements flow: home → add/remove page
+│   ├── FileUploadWorkflow.cs           # File Upload flow: home → file upload page
+│   ├── NestedFramesWorkflow.cs         # Nested Frames flow: home → nested frames page
+│   ├── MultipleWindowsWorkflow.cs      # Multiple Windows flow: home → multiple windows page
+│   └── JavaScriptAlertsWorkflow.cs     # JavaScript Alerts flow: home → JS alerts page
 ├── Tests/
 │   ├── AssemblySetup.cs          # Initializes and flushes the ExtentReports instance once per run
 │   ├── BaseTest.cs               # Setup/teardown: creates WebDriver, logs pass/fail, captures screenshot on failure
@@ -65,8 +73,12 @@ src/AutomationUISelenium/
 │   ├── ContextMenuTests.cs       # Right-click context menu and alert text verification
 │   ├── SortableDataTablesTests.cs # Table row lookup and column value verification
 │   ├── NotificationMessagesTests.cs # Flash message content verification
-│   ├── AddRemoveElementsTests.cs # Data-driven add/remove element count tests (1, 3, 5)
-│   ├── LoginTests.cs             # Login via Form Authentication test
+│   ├── AddRemoveElementsTests.cs    # Data-driven add/remove element count tests (1, 3, 5)
+│   ├── FileUploadTests.cs           # Uploads a temp file and verifies filename in confirmation
+│   ├── NestedFramesTests.cs         # Data-driven frame switching and body text assertions
+│   ├── MultipleWindowsTests.cs      # Opens new window, validates content, closes and switches back
+│   ├── JavaScriptAlertsTests.cs     # Prompt input, confirm accept/dismiss and result messages
+│   ├── LoginTests.cs                # Login via Form Authentication test
 │   ├── ReportManager.cs          # Static holder for ExtentReports instance and ThreadLocal test nodes
 │   ├── StatusCodeTests.cs        # Data-driven status code navigation tests (200, 301, 404, 500)
 │   └── TestExecutionContext.cs   # Per-test context: driver, page/workflow factories, data store
