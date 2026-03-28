@@ -7,6 +7,7 @@ using OpenQA.Selenium;
 using OpenQA.Selenium.Chrome;
 using OpenQA.Selenium.Edge;
 using OpenQA.Selenium.Firefox;
+using OpenQA.Selenium.Remote;
 
 namespace AutomationUISelenium.Tests;
 
@@ -28,18 +29,24 @@ public abstract class BaseTest
         var browser = Settings.Current.Browser.ToLowerInvariant();
         var hub = Settings.Current.SeleniumHub;
 
-        return browser switch
+        if (hub is null)
         {
-            "firefox" => hub is not null
-                ? new OpenQA.Selenium.Remote.RemoteWebDriver(new Uri(hub), BuildFirefoxOptions())
-                : new FirefoxDriver(BuildFirefoxOptions()),
-            "edge" => hub is not null
-                ? new OpenQA.Selenium.Remote.RemoteWebDriver(new Uri(hub), BuildEdgeOptions())
-                : new EdgeDriver(BuildEdgeOptions()),
-            _ => hub is not null
-                ? new OpenQA.Selenium.Remote.RemoteWebDriver(new Uri(hub), BuildChromeOptions())
-                : new ChromeDriver(BuildChromeOptions()),
+            return browser switch
+            {
+                "firefox" => new FirefoxDriver(BuildFirefoxOptions()),
+                "edge"    => new EdgeDriver(BuildEdgeOptions()),
+                _         => new ChromeDriver(BuildChromeOptions()),
+            };
+        }
+
+        var remoteDriver = browser switch
+        {
+            "firefox" => new RemoteWebDriver(new Uri(hub), BuildFirefoxOptions()),
+            "edge"    => new RemoteWebDriver(new Uri(hub), BuildEdgeOptions()),
+            _         => new RemoteWebDriver(new Uri(hub), BuildChromeOptions()),
         };
+        remoteDriver.FileDetector = new LocalFileDetector();
+        return remoteDriver;
     }
 
     private ChromeOptions BuildChromeOptions()
