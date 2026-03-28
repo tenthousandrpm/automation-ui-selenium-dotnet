@@ -40,7 +40,9 @@ src/AutomationUISelenium/
 │   ├── FileUploadPage.cs           # File Upload page (input type=file via SendKeys)
 │   ├── NestedFramesPage.cs         # Nested Frames page (frame chain switching, body text)
 │   ├── MultipleWindowsPage.cs      # Multiple Windows page (window handle switching)
-│   └── JavaScriptAlertsPage.cs     # JavaScript Alerts page (prompt, confirm accept/dismiss)
+│   ├── JavaScriptAlertsPage.cs     # JavaScript Alerts page (alert, confirm accept/dismiss, prompt)
+│   ├── DynamicLoadingPage.cs       # Dynamic Loading page (Start button, finish text visibility wait)
+│   └── DynamicControlsPage.cs     # Dynamic Controls page (checkbox remove/add, input enable/disable)
 ├── Workflows/
 │   ├── BaseWorkflow.cs            # Abstract base: holds IWebDriver, inherited by all workflows
 │   ├── AuthWorkflow.cs            # Login flow: home → form authentication → secure area
@@ -59,7 +61,9 @@ src/AutomationUISelenium/
 │   ├── FileUploadWorkflow.cs           # File Upload flow: home → file upload page
 │   ├── NestedFramesWorkflow.cs         # Nested Frames flow: home → nested frames page
 │   ├── MultipleWindowsWorkflow.cs      # Multiple Windows flow: home → multiple windows page
-│   └── JavaScriptAlertsWorkflow.cs     # JavaScript Alerts flow: home → JS alerts page
+│   ├── JavaScriptAlertsWorkflow.cs     # JavaScript Alerts flow: home → JS alerts page
+│   ├── DynamicLoadingWorkflow.cs       # Dynamic Loading flow: direct navigation to example 1 or 2
+│   └── DynamicControlsWorkflow.cs     # Dynamic Controls flow: home → dynamic controls page
 ├── Tests/
 │   ├── AssemblySetup.cs          # Initializes and flushes the ExtentReports instance once per run
 │   ├── BaseTest.cs               # Setup/teardown: creates WebDriver, logs pass/fail, captures screenshot on failure
@@ -77,7 +81,9 @@ src/AutomationUISelenium/
 │   ├── FileUploadTests.cs           # Uploads a temp file and verifies filename in confirmation
 │   ├── NestedFramesTests.cs         # Data-driven frame switching and body text assertions
 │   ├── MultipleWindowsTests.cs      # Opens new window, validates content, closes and switches back
-│   ├── JavaScriptAlertsTests.cs     # Prompt input, confirm accept/dismiss and result messages
+│   ├── JavaScriptAlertsTests.cs     # Alert accept, confirm accept/dismiss, prompt input and result messages
+│   ├── DynamicLoadingTests.cs       # Hidden element visibility (example 1) and rendered content (example 2)
+│   ├── DynamicControlsTests.cs      # Checkbox remove/re-add and input enable/disable state transitions
 │   ├── LoginTests.cs                # Login via Form Authentication test
 │   ├── ReportManager.cs          # Static holder for ExtentReports instance and ThreadLocal test nodes
 │   ├── StatusCodeTests.cs        # Data-driven status code navigation tests (200, 301, 404, 500)
@@ -127,13 +133,17 @@ src/AutomationUISelenium/
 
 Local (requires local browser drivers)
 
-    · make test                               # Chrome only
-    · make test BROWSERS="chrome firefox edge"   # All browsers
+    · make test                                          # Chrome only
+    · make test BROWSERS="chrome firefox edge"           # All browsers
+    · make test FILTER="Name=MyTest"                     # Single test
+    · make test FILTER="ClassName~MyTests"               # All tests in a class
 
 Docker
 
-    · make test-docker                               # Chrome only
-    · make test-docker BROWSERS="chrome firefox edge"   # All browsers
+    · make test-docker                                   # Chrome only
+    · make test-docker BROWSERS="chrome firefox edge"    # All browsers
+    · make test-docker FILTER="Name=MyTest"              # Single test
+    · make test-docker FILTER="ClassName~MyTests"        # All tests in a class
 
 Spins up the browser container, runs the tests, then tears it down. Report available at reports/index.html after the run.
 

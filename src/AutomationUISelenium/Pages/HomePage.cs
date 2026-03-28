@@ -22,6 +22,8 @@ public class HomePage : BasePage
     private readonly By _nestedFramesLink = By.LinkText("Nested Frames");
     private readonly By _multipleWindowsLink = By.LinkText("Multiple Windows");
     private readonly By _javaScriptAlertsLink = By.LinkText("JavaScript Alerts");
+    private readonly By _dynamicLoadingLink = By.LinkText("Dynamic Loading");
+    private readonly By _dynamicControlsLink = By.LinkText("Dynamic Controls");
 
     public HomePage(IWebDriver driver) : base(driver) { }
 
@@ -125,5 +127,17 @@ public class HomePage : BasePage
     {
         Wait.Until(ExpectedConditions.ElementToBeClickable(_javaScriptAlertsLink)).Click();
         return new JavaScriptAlertsPage(Driver);
+    }
+
+    public DynamicLoadingPage ClickDynamicLoadingLink()
+    {
+        Wait.Until(ExpectedConditions.ElementToBeClickable(_dynamicLoadingLink)).Click();
+        return new DynamicLoadingPage(Driver);
+    }
+
+    public DynamicControlsPage ClickDynamicControlsLink()
+    {
+        Wait.Until(ExpectedConditions.ElementToBeClickable(_dynamicControlsLink)).Click();
+        return new DynamicControlsPage(Driver);
     }
 }

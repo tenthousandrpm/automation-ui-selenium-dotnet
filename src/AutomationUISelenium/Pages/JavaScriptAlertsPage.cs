@@ -5,6 +5,7 @@ namespace AutomationUISelenium.Pages;
 
 public class JavaScriptAlertsPage : BasePage
 {
+    private readonly By _jsAlertButton = By.XPath("//button[text()='Click for JS Alert']");
     private readonly By _jsConfirmButton = By.XPath("//button[text()='Click for JS Confirm']");
     private readonly By _jsPromptButton = By.XPath("//button[text()='Click for JS Prompt']");
     private readonly By _result = By.Id("result");
@@ -12,6 +13,12 @@ public class JavaScriptAlertsPage : BasePage
     public JavaScriptAlertsPage(IWebDriver driver) : base(driver)
     {
         Wait.Until(ExpectedConditions.ElementIsVisible(_jsPromptButton));
+    }
+
+    public void AcceptAlert()
+    {
+        Driver.FindElement(_jsAlertButton).Click();
+        Wait.Until(ExpectedConditions.AlertIsPresent()).Accept();
     }
 
     public void AcceptConfirm()
