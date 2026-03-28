@@ -7,7 +7,8 @@ A C#/.NET 8.0 Selenium UI automation framework using the Page Object Model patte
 - Local and Docker execution via `make`
 - Layered config: `appsettings.json` → `appsettings.local.json` → env vars
 - HTML test reports with automatic screenshot capture on failure (ExtentReports)
-- Selenium Grid via Docker Compose
+- Selenium Grid via Docker Compose with parallel session support
+- Parallel test execution via MSTest (4 workers, method-level)
 - VNC support for live browser observation
 - Dev container for zero-setup onboarding
 - GitHub Actions CI
@@ -127,7 +128,9 @@ src/AutomationUISelenium/
 
 6. ExtentReports — After each test, BaseTest logs the outcome to an HTML report via ReportManager. On failure, a base64 screenshot is automatically embedded. The report path is controlled by the ReportsDir config value.
 
-7. Docker Compose orchestration — docker-compose.yml runs browser containers (Chrome, Firefox, Edge) and a tests container that connects via SELENIUMHUB.
+7. Parallel execution — MSTest runs 4 test workers simultaneously (configured in AssemblySetup.cs). Each test gets its own isolated driver via TestExecutionContext so there is no shared state between parallel tests. Browser containers are configured with SE_NODE_MAX_SESSIONS=4 to accept 4 concurrent sessions. To scale further, increase both values together.
+
+8. Docker Compose orchestration — docker-compose.yml runs browser containers (Chrome, Firefox, Edge) and a tests container that connects via SELENIUMHUB.
 
 **Execution**
 
