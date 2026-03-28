@@ -6,6 +6,9 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      checks: write
 
     steps:
       - uses: actions/checkout@v5
@@ -14,6 +17,14 @@ jobs:
         run: make test-docker BROWSERS="chrome firefox edge"
         env:
           HEADLESS: true
+
+      - name: Publish test results
+        if: always()
+        uses: dorny/test-reporter@v1
+        with:
+          name: Test Results
+          path: reports/*.trx
+          reporter: dotnet-trx
 
       - name: Upload report
         if: always()
