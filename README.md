@@ -25,14 +25,17 @@ src/AutomationUISelenium/
 │   ├── HomePage.cs           # the-internet.herokuapp.com homepage
 │   ├── LoginPage.cs          # Form Authentication page (login form interactions)
 │   ├── StatusCodesPage.cs    # Status codes listing page (links to individual codes)
-│   └── StatusCodePage.cs     # Individual status code result page
+│   ├── StatusCodePage.cs     # Individual status code result page
+│   └── DropdownPage.cs       # Dropdown page (select element interactions)
 ├── Workflows/
 │   ├── BaseWorkflow.cs       # Abstract base: holds IWebDriver, inherited by all workflows
 │   ├── AuthWorkflow.cs       # Login flow: home → form authentication → secure area
-│   └── StatusCodeWorkflow.cs # Status code flow: home → status codes → specific code
+│   ├── StatusCodeWorkflow.cs # Status code flow: home → status codes → specific code
+│   └── DropdownWorkflow.cs   # Dropdown flow: home → dropdown page
 ├── Tests/
 │   ├── AssemblySetup.cs          # Initializes and flushes the ExtentReports instance once per run
 │   ├── BaseTest.cs               # Setup/teardown: creates WebDriver, logs pass/fail, captures screenshot on failure
+│   ├── DropdownTests.cs          # Data-driven dropdown selection tests (Option 1, 2, 3)
 │   ├── LoginTests.cs             # Login via Form Authentication test
 │   ├── ReportManager.cs          # Static holder for ExtentReports instance and ThreadLocal test nodes
 │   ├── StatusCodeTests.cs        # Data-driven status code navigation tests (200, 301, 404, 500)
