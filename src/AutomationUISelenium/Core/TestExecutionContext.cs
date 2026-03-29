@@ -4,6 +4,7 @@ using System.Linq;
 using System.Reflection;
 using AventStack.ExtentReports;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging;
 using OpenQA.Selenium;
 
 namespace AutomationUISelenium.Core;
@@ -31,11 +32,18 @@ public class TestExecutionContext : IDisposable
 
         var services = new ServiceCollection();
         services.AddSingleton(driver);
+        services.AddLogging(builder =>
+        {
+            builder.SetMinimumLevel(Microsoft.Extensions.Logging.LogLevel.Information);
+            builder.AddConsole();
+            builder.AddProvider(new ExtentReportsLoggerProvider());
+        });
 
         foreach (var type in _pageAndWorkflowTypes)
             services.AddTransient(type);
 
         _services = services.BuildServiceProvider();
+        AppLoggerFactory.Initialize(_services.GetRequiredService<ILoggerFactory>());
     }
 
     public T GetPage<T>() where T : BasePage

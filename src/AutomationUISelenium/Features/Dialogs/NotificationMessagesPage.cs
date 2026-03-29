@@ -16,12 +16,14 @@ public class NotificationMessagesPage : BasePage
 
     public NotificationMessagesPage ClickHere()
     {
+        Logger.LogInformation("Clicking 'Click here' link");
         Driver.FindElement(_clickHereLink).Click();
         return new NotificationMessagesPage(Driver);
     }
 
     public string GetFlashMessage()
     {
+        Logger.LogInformation("Getting flash message");
         return Wait.Until(ExpectedConditions.ElementIsVisible(_flashMessage)).Text;
     }
 }

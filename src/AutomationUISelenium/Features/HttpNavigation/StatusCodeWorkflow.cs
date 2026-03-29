@@ -11,6 +11,7 @@ public class StatusCodeWorkflow : BaseWorkflow
 
     public StatusCodePage NavigateTo(int code)
     {
+        Logger.LogInformation("Navigating to status code page {Code}", code);
         var homePage = new HomePage(Driver);
         homePage.NavigateTo(Settings.Current.BaseUrl);
         return homePage.ClickStatusCodesLink().ClickStatusCode(code);

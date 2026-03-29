@@ -19,11 +19,13 @@ public class DynamicControlsPage : BasePage
 
     public bool IsCheckboxPresent()
     {
+        Logger.LogInformation("Checking checkbox is present");
         return Driver.FindElements(_checkbox).Count > 0;
     }
 
     public void RemoveCheckbox()
     {
+        Logger.LogInformation("Clicking Remove to remove checkbox");
         Driver.FindElement(_toggleCheckboxButton).Click();
         Wait.Until(d => Driver.FindElements(_checkbox).Count == 0);
         Wait.Until(ExpectedConditions.ElementIsVisible(_message));
@@ -31,6 +33,7 @@ public class DynamicControlsPage : BasePage
 
     public void AddCheckbox()
     {
+        Logger.LogInformation("Clicking Add to add checkbox");
         Driver.FindElement(_toggleCheckboxButton).Click();
         Wait.Until(ExpectedConditions.ElementIsVisible(_checkbox));
         Wait.Until(ExpectedConditions.ElementIsVisible(_message));
@@ -38,23 +41,27 @@ public class DynamicControlsPage : BasePage
 
     public bool IsInputEnabled()
     {
+        Logger.LogInformation("Checking input field is enabled");
         return Driver.FindElement(_input).Enabled;
     }
 
     public void EnableInput()
     {
+        Logger.LogInformation("Clicking Enable to enable input field");
         Driver.FindElement(_toggleInputButton).Click();
         Wait.Until(ExpectedConditions.ElementIsVisible(_message));
     }
 
     public void DisableInput()
     {
+        Logger.LogInformation("Clicking Disable to disable input field");
         Driver.FindElement(_toggleInputButton).Click();
         Wait.Until(ExpectedConditions.ElementIsVisible(_message));
     }
 
     public string GetMessage()
     {
+        Logger.LogInformation("Getting status message");
         return Driver.FindElement(_message).Text;
     }
 }

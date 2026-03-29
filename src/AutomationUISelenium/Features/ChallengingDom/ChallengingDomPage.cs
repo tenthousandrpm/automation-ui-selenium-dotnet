@@ -20,22 +20,39 @@ public class ChallengingDomPage : BasePage
         Wait.Until(ExpectedConditions.ElementIsVisible(_tableRows));
     }
 
-    public bool IsAlertButtonVisible() =>
-        Wait.Until(ExpectedConditions.ElementIsVisible(_alertButton)) != null;
+    public bool IsAlertButtonVisible()
+    {
+        Logger.LogInformation("Checking alert button is visible");
+        return Wait.Until(ExpectedConditions.ElementIsVisible(_alertButton)) != null;
+    }
 
-    public bool IsSuccessButtonVisible() =>
-        Wait.Until(ExpectedConditions.ElementIsVisible(_successButton)) != null;
+    public bool IsSuccessButtonVisible()
+    {
+        Logger.LogInformation("Checking success button is visible");
+        return Wait.Until(ExpectedConditions.ElementIsVisible(_successButton)) != null;
+    }
 
-    public bool IsBlueButtonVisible() =>
-        Wait.Until(ExpectedConditions.ElementIsVisible(_blueButton)) != null;
+    public bool IsBlueButtonVisible()
+    {
+        Logger.LogInformation("Checking blue button is visible");
+        return Wait.Until(ExpectedConditions.ElementIsVisible(_blueButton)) != null;
+    }
 
-    public List<string> GetTableHeaders() =>
-        Driver.FindElements(_tableHeaders).Select(th => th.Text).ToList();
+    public List<string> GetTableHeaders()
+    {
+        Logger.LogInformation("Getting table headers");
+        return Driver.FindElements(_tableHeaders).Select(th => th.Text).ToList();
+    }
 
-    public int GetRowCount() => Driver.FindElements(_tableRows).Count;
+    public int GetRowCount()
+    {
+        Logger.LogInformation("Getting table row count");
+        return Driver.FindElements(_tableRows).Count;
+    }
 
     public bool RowHasActionLinks(int rowIndex)
     {
+        Logger.LogInformation("Checking row {RowIndex} has edit/delete links", rowIndex);
         var row = Driver.FindElements(_tableRows)[rowIndex];
         return row.FindElements(By.LinkText("edit")).Count > 0
             && row.FindElements(By.LinkText("delete")).Count > 0;

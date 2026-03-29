@@ -16,11 +16,13 @@ public class CheckboxesPage : BasePage
 
     public bool IsChecked(int index)
     {
+        Logger.LogInformation("Checking state of checkbox {Index}", index);
         return GetCheckboxes()[index - 1].Selected;
     }
 
     public void Toggle(int index)
     {
+        Logger.LogInformation("Toggling checkbox {Index}", index);
         GetCheckboxes()[index - 1].Click();
     }
 

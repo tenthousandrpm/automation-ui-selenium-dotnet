@@ -10,6 +10,7 @@ public class DynamicLoadingWorkflow : BaseWorkflow
 
     public DynamicLoadingPage NavigateTo(int example)
     {
+        Logger.LogInformation("Navigating to dynamic loading example {Example}", example);
         Driver.Navigate().GoToUrl($"{Settings.Current.BaseUrl}/dynamic_loading/{example}");
         return new DynamicLoadingPage(Driver);
     }

@@ -16,13 +16,17 @@ public class HoversPage : BasePage
 
     public void HoverOver(int index)
     {
+        Logger.LogInformation("Hovering over figure {Index}", index);
         var figure = Driver.FindElements(_figures)[index - 1];
         new Actions(Driver).MoveToElement(figure).Perform();
     }
 
     public string GetCaptionText(int index)
     {
-        var heading = Driver.FindElements(_figures)[index - 1].FindElement(By.CssSelector("h5"));
-        return Wait.Until(_ => heading.Displayed ? heading.Text : null)!;
+        Logger.LogInformation("Getting caption text for figure {Index}", index);
+        return Wait.Until(_ => {
+            var heading = Driver.FindElements(_figures)[index - 1].FindElement(By.CssSelector("h5"));
+            return heading.Displayed ? heading.Text : null;
+        })!;
     }
 }
