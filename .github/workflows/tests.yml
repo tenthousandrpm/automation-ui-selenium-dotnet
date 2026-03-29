@@ -2,10 +2,13 @@ name: UI Tests
 
 on:
   push:
+  pull_request:
 
 jobs:
-  test:
+  smoke:
+    name: Smoke
     runs-on: ubuntu-latest
+    if: github.event_name == 'push'
     permissions:
       contents: read
       checks: write
@@ -13,7 +16,38 @@ jobs:
     steps:
       - uses: actions/checkout@v5
 
-      - name: Run tests
+      - name: Run smoke tests
+        run: make test-docker FILTER="TestCategory=Smoke"
+        env:
+          HEADLESS: true
+
+      - name: Publish test results
+        if: always()
+        uses: dorny/test-reporter@v1
+        with:
+          name: Smoke Results
+          path: reports/*.trx
+          reporter: dotnet-trx
+
+      - name: Upload report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: extent-report-smoke
+          path: reports/
+
+  regression:
+    name: Regression
+    runs-on: ubuntu-latest
+    if: github.event_name == 'pull_request'
+    permissions:
+      contents: read
+      checks: write
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Run regression tests
         run: make test-docker BROWSERS="chrome firefox edge"
         env:
           HEADLESS: true
@@ -22,7 +56,7 @@ jobs:
         if: always()
         uses: dorny/test-reporter@v1
         with:
-          name: Test Results
+          name: Regression Results
           path: reports/*.trx
           reporter: dotnet-trx
 
@@ -30,5 +64,5 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: extent-report
+          name: extent-report-regression
           path: reports/

@@ -4,7 +4,7 @@ using Microsoft.VisualStudio.TestTools.UnitTesting;
 
 namespace AutomationUISelenium.Features.Authentication;
 
-[TestClass]
+[TestClass, Smoke]
 public class LoginTests : AppBaseTest
 {
     [RetryTestMethod]

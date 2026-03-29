@@ -9,10 +9,11 @@ A C#/.NET 8.0 Selenium UI automation framework built around the Page Object Mode
 - HTML reports with automatic screenshot capture on failure (ExtentReports)
 - Structured logging on every page and workflow action — visible in the ExtentReports timeline and CI console
 - Automatic retry on failure — tests re-attempt up to 2 times before being marked as failed
+- Test categories — `[Smoke]` for fast health checks, everything else is regression
 - Multi-browser support: Chrome, Firefox, Edge — locally or via Docker
 - VNC access to watch tests run live in Docker
 - Dev container for zero-setup onboarding
-- GitHub Actions CI with report upload
+- GitHub Actions CI — smoke on every push, full regression on pull requests
 
 **Architecture**
 
@@ -25,6 +26,7 @@ Core/
 ├── AppLoggerFactory.cs            # Static logger factory initialised per-test via DI
 ├── ExtentReportsLoggerProvider.cs # Routes ILogger output to ExtentReports
 ├── RetryTestMethodAttribute.cs    # [RetryTestMethod] and [RetryDataTestMethod] attributes
+├── SmokeAttribute.cs              # [Smoke] test category marker
 ├── ReportManager.cs               # Thread-safe ExtentReports wrapper
 └── AssemblySetup.cs               # Report init/flush + parallel execution config
 
@@ -101,19 +103,32 @@ To change the retry count for a specific test:
 public void MyFlakyTest() { ... }
 ```
 
+**Test categories**
+
+Apply `[Smoke]` to any test class or method that should run on every push:
+
+```csharp
+[TestClass, Smoke]
+public class LoginTests : AppBaseTest { ... }
+```
+
+Unmarked tests are regression-only and run on pull requests. Smoke tests also run during regression — the category is additive, not exclusive.
+
 **Running tests**
 
 Local (requires local browser drivers):
 
-    make test                                        # Chrome
+    make test                                        # Chrome, all tests
     make test BROWSERS="chrome firefox edge"         # All browsers
+    make test CATEGORY=Smoke                         # Smoke tests only
     make test FILTER="Name=MyTest"                   # Single test
     make test FILTER="ClassName~MyTests"             # All tests in a class
 
 Docker:
 
-    make test-docker                                 # Chrome
+    make test-docker                                 # Chrome, all tests
     make test-docker BROWSERS="chrome firefox edge"  # All browsers
+    make test-docker CATEGORY=Smoke                  # Smoke tests only
     make test-docker FILTER="Name=MyTest"            # Single test
 
 Report available at `reports/index.html` after the run. VNC ports for live observation (no password):
@@ -149,4 +164,9 @@ The `Features/` folder contains 52 example tests covering authentication, form c
 
 **CI**
 
-GitHub Actions runs `make test-docker BROWSERS="chrome firefox edge"` on every push and uploads the ExtentReports HTML as a build artifact.
+GitHub Actions runs on every push and pull request:
+
+- **Push** — smoke tests only (`TestCategory=Smoke`) against Chrome. Fast feedback on every commit.
+- **Pull request** — full regression suite against Chrome, Firefox, and Edge. Required to pass before merging.
+
+Both jobs upload an ExtentReports HTML artifact and publish results to the GitHub checks panel via `dorny/test-reporter`.

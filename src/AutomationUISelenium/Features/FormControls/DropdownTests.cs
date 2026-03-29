@@ -4,7 +4,7 @@ using Microsoft.VisualStudio.TestTools.UnitTesting;
 
 namespace AutomationUISelenium.Features.FormControls;
 
-[TestClass]
+[TestClass, Smoke]
 public class DropdownTests : AppBaseTest
 {
     [RetryDataTestMethod]
