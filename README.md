@@ -7,6 +7,8 @@ A C#/.NET 8.0 Selenium UI automation framework built around the Page Object Mode
 - Parallel execution (4 workers) backed by Selenium Grid with matching session capacity
 - Layered configuration: defaults → local overrides → environment variables
 - HTML reports with automatic screenshot capture on failure (ExtentReports)
+- Structured logging on every page and workflow action — visible in the ExtentReports timeline and CI console
+- Automatic retry on failure — tests re-attempt up to 2 times before being marked as failed
 - Multi-browser support: Chrome, Firefox, Edge — locally or via Docker
 - VNC access to watch tests run live in Docker
 - Dev container for zero-setup onboarding
@@ -16,13 +18,15 @@ A C#/.NET 8.0 Selenium UI automation framework built around the Page Object Mode
 
 ```
 Core/
-├── BasePage.cs              # Base for all page objects: driver, wait, navigation
-├── BaseWorkflow.cs          # Base for workflows: NavigateHome() helper
-├── BaseTest.cs              # MSTest lifecycle: driver setup, teardown, NavigateHome()
-├── TestExecutionContext.cs  # Per-test DI container: pages, workflows, data store
-├── ReportManager.cs         # Thread-safe ExtentReports wrapper
-├── AssemblySetup.cs         # Report init/flush + parallel execution config
-└── HomePage.cs              # Shared navigation hub
+├── BasePage.cs                    # Base for all page objects: driver, wait, navigation, logger
+├── BaseWorkflow.cs                # Base for workflows: logger
+├── BaseTest.cs                    # MSTest lifecycle: driver setup, teardown
+├── TestExecutionContext.cs        # Per-test DI container: pages, workflows, data store
+├── AppLoggerFactory.cs            # Static logger factory initialised per-test via DI
+├── ExtentReportsLoggerProvider.cs # Routes ILogger output to ExtentReports
+├── RetryTestMethodAttribute.cs    # [RetryTestMethod] and [RetryDataTestMethod] attributes
+├── ReportManager.cs               # Thread-safe ExtentReports wrapper
+└── AssemblySetup.cs               # Report init/flush + parallel execution config
 
 Features/
 ├── Authentication/          # Pages, workflows, and tests grouped by capability
@@ -45,16 +49,18 @@ For simple single-page features, navigate directly from the test:
 
 ```csharp
 [TestClass]
-public class DropdownTests : BaseTest
+public class DropdownTests : AppBaseTest
 {
-    [TestMethod]
-    public void SelectingOptionUpdatesSelectedValue()
+    [RetryDataTestMethod]
+    [DataRow("Option 1")]
+    [DataRow("Option 2")]
+    public void SelectingOptionUpdatesSelectedValue(string option)
     {
         var page = NavigateHome().ClickDropdownLink();
 
-        page.SelectByText("Option 1");
+        page.SelectOption(option);
 
-        Assert.AreEqual("Option 1", page.GetSelectedOption());
+        Assert.AreEqual(option, page.GetSelectedOption());
     }
 }
 ```
@@ -63,9 +69,9 @@ For multi-step flows, create a workflow:
 
 ```csharp
 [TestClass]
-public class LoginTests : BaseTest
+public class LoginTests : AppBaseTest
 {
-    [TestMethod]
+    [RetryTestMethod]
     public void LoginViaFormAuthentication()
     {
         var page = Context.GetWorkflow<AuthWorkflow>().Login("tomsmith", "SuperSecretPassword!");
@@ -73,6 +79,26 @@ public class LoginTests : BaseTest
         Assert.IsTrue(page.IsLogoutButtonVisible());
     }
 }
+```
+
+**Logging**
+
+Every public action on every page and workflow emits a structured log entry via `ILogger`. Log entries appear in two places:
+
+- **ExtentReports HTML** — as a timestamped step in the test timeline
+- **CI console output** — via the standard .NET console logger
+
+The logger category is the class name (e.g. `[HomePage]`, `[AuthWorkflow]`). No test code changes are needed — logging is wired into `BasePage` and `BaseWorkflow` automatically.
+
+**Retry**
+
+Tests use `[RetryTestMethod]` and `[RetryDataTestMethod]` instead of the standard MSTest attributes. On failure, the test is re-attempted up to 2 times before being marked as failed. Each failed attempt logs a warning in the ExtentReports timeline so retries are visible in the report.
+
+To change the retry count for a specific test:
+
+```csharp
+[RetryTestMethod(3)]
+public void MyFlakyTest() { ... }
 ```
 
 **Running tests**
