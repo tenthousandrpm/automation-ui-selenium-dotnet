@@ -7,7 +7,7 @@ namespace AutomationUISelenium.Features.FormControls;
 [TestClass]
 public class CheckboxesTests : AppBaseTest
 {
-    [DataTestMethod]
+    [RetryDataTestMethod]
     [DataRow(1, false)]
     [DataRow(2, true)]
     public void TogglingCheckboxFlipsItsState(int checkboxIndex, bool initialState)

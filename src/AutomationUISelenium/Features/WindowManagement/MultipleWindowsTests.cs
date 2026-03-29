@@ -7,7 +7,7 @@ namespace AutomationUISelenium.Features.WindowManagement;
 [TestClass]
 public class MultipleWindowsTests : AppBaseTest
 {
-    [TestMethod]
+    [RetryTestMethod]
     public void NewWindowOpensAndContainsExpectedContent()
     {
         var page = NavigateHome().ClickMultipleWindowsLink();

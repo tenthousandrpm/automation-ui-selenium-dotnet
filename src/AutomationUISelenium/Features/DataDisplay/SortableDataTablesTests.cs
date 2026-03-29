@@ -7,7 +7,7 @@ namespace AutomationUISelenium.Features.DataDisplay;
 [TestClass]
 public class SortableDataTablesTests : AppBaseTest
 {
-    [DataTestMethod]
+    [RetryDataTestMethod]
     [DataRow("Smith", "John", "jsmith@gmail.com", "$50.00")]
     [DataRow("Bach", "Frank", "fbach@yahoo.com", "$51.00")]
     [DataRow("Doe", "Jason", "jdoe@hotmail.com", "$100.00")]

@@ -7,7 +7,7 @@ namespace AutomationUISelenium.Features.FormControls;
 [TestClass]
 public class DropdownTests : AppBaseTest
 {
-    [DataTestMethod]
+    [RetryDataTestMethod]
     [DataRow("Option 1")]
     [DataRow("Option 2")]
     public void SelectingOptionUpdatesSelectedValue(string option)

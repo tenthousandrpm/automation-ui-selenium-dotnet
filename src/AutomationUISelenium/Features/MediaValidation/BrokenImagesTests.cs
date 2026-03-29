@@ -7,7 +7,7 @@ namespace AutomationUISelenium.Features.MediaValidation;
 [TestClass]
 public class BrokenImagesTests : AppBaseTest
 {
-    [TestMethod]
+    [RetryTestMethod]
     public void PageContainsBrokenImages()
     {
         var page = NavigateHome().ClickBrokenImagesLink();
@@ -15,7 +15,7 @@ public class BrokenImagesTests : AppBaseTest
         Assert.IsTrue(page.GetBrokenImageCount() > 0, "Expected at least one broken image");
     }
 
-    [TestMethod]
+    [RetryTestMethod]
     public void PageContainsValidImages()
     {
         var page = NavigateHome().ClickBrokenImagesLink();

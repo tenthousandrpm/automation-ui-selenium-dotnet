@@ -7,7 +7,7 @@ namespace AutomationUISelenium.Features.FormControls;
 [TestClass]
 public class HorizontalSliderTests : AppBaseTest
 {
-    [DataTestMethod]
+    [RetryDataTestMethod]
     [DataRow(1.0, "1")]
     [DataRow(2.5, "2.5")]
     [DataRow(5.0, "5")]

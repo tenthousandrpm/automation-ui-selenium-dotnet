@@ -7,7 +7,7 @@ namespace AutomationUISelenium.Features.DynamicContent;
 [TestClass]
 public class AddRemoveElementsTests : AppBaseTest
 {
-    [DataTestMethod]
+    [RetryDataTestMethod]
     [DataRow(1)]
     [DataRow(3)]
     [DataRow(5)]

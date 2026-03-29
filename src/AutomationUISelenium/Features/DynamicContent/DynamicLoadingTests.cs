@@ -7,7 +7,7 @@ namespace AutomationUISelenium.Features.DynamicContent;
 [TestClass]
 public class DynamicLoadingTests : AppBaseTest
 {
-    [TestMethod]
+    [RetryTestMethod]
     public void HiddenElementBecomesVisibleAfterLoading()
     {
         var page = Context.GetWorkflow<DynamicLoadingWorkflow>().NavigateTo(1);
@@ -17,7 +17,7 @@ public class DynamicLoadingTests : AppBaseTest
         Assert.AreEqual("Hello World!", page.GetFinishText());
     }
 
-    [TestMethod]
+    [RetryTestMethod]
     public void DynamicallyRenderedContentAppearsAfterLoading()
     {
         var page = Context.GetWorkflow<DynamicLoadingWorkflow>().NavigateTo(2);

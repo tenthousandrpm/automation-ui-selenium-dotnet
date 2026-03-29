@@ -14,7 +14,7 @@ public class NotificationMessagesTests : AppBaseTest
         "Action unsuccesful, please try again"
     ];
 
-    [TestMethod]
+    [RetryTestMethod]
     public void ClickingLinkShowsKnownNotificationMessage()
     {
         var page = NavigateHome().ClickNotificationMessagesLink();

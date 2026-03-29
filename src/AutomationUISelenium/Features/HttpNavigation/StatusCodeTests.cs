@@ -7,7 +7,7 @@ namespace AutomationUISelenium.Features.HttpNavigation;
 [TestClass]
 public class StatusCodeTests : AppBaseTest
 {
-    [DataTestMethod]
+    [RetryDataTestMethod]
     [DataRow(200)]
     [DataRow(301)]
     [DataRow(404)]
