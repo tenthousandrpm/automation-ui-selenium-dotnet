@@ -10,7 +10,8 @@ public class LoginTests : AppBaseTest
     [RetryTestMethod]
     public void LoginViaFormAuthentication()
     {
-        var securePage = Context.GetWorkflow<AuthWorkflow>().Login("tomsmith", "SuperSecretPassword!");
+        var user = TestData.Users.Standard;
+        var securePage = Context.GetWorkflow<AuthWorkflow>().Login(user.Username, user.Password);
 
         StringAssert.Contains(securePage.CurrentUrl, "/secure");
         StringAssert.Contains(securePage.GetFlashMessage(), "You logged into a secure area!");

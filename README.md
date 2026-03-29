@@ -10,6 +10,7 @@ A C#/.NET 8.0 Selenium UI automation framework built around the Page Object Mode
 - Structured logging on every page and workflow action — visible in the ExtentReports timeline and CI console
 - Automatic retry on failure — tests re-attempt up to 2 times before being marked as failed
 - Test categories — `[Smoke]` for fast health checks, everything else is regression
+- Centralised test data — named profiles in `TestData` so credentials and fixtures are never hardcoded in tests
 - Multi-browser support: Chrome, Firefox, Edge — locally or via Docker
 - VNC access to watch tests run live in Docker
 - Dev container for zero-setup onboarding
@@ -27,6 +28,7 @@ Core/
 ├── ExtentReportsLoggerProvider.cs # Routes ILogger output to ExtentReports
 ├── RetryTestMethodAttribute.cs    # [RetryTestMethod] and [RetryDataTestMethod] attributes
 ├── SmokeAttribute.cs              # [Smoke] test category marker
+├── TestData.cs                    # Centralised test data: named user profiles and fixtures
 ├── ReportManager.cs               # Thread-safe ExtentReports wrapper
 └── AssemblySetup.cs               # Report init/flush + parallel execution config
 
@@ -102,6 +104,17 @@ To change the retry count for a specific test:
 [RetryTestMethod(3)]
 public void MyFlakyTest() { ... }
 ```
+
+**Test data**
+
+All test data lives in `Core/TestData.cs` behind named profiles. Tests never contain hardcoded strings:
+
+```csharp
+var user = TestData.Users.Standard;
+workflow.Login(user.Username, user.Password);
+```
+
+New user roles or data types are added in one place and referenced by name across the entire suite.
 
 **Test categories**
 
