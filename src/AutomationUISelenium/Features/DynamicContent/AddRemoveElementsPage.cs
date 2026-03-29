@@ -16,16 +16,19 @@ public class AddRemoveElementsPage : BasePage
 
     public void AddElement()
     {
+        Logger.LogInformation("Clicking Add Element button");
         Driver.FindElement(_addButton).Click();
     }
 
     public int GetDeleteButtonCount()
     {
+        Logger.LogInformation("Getting delete button count");
         return Driver.FindElements(_deleteButtons).Count;
     }
 
     public void RemoveAll()
     {
+        Logger.LogInformation("Removing all added elements");
         var buttons = Driver.FindElements(_deleteButtons);
         while (buttons.Count > 0)
         {

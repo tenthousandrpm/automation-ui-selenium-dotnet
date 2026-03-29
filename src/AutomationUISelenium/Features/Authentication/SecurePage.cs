@@ -16,11 +16,13 @@ public class SecurePage : BasePage
 
     public string GetFlashMessage()
     {
+        Logger.LogInformation("Getting flash message");
         return Wait.Until(ExpectedConditions.ElementIsVisible(_flashMessage)).Text;
     }
 
     public bool IsLogoutButtonVisible()
     {
+        Logger.LogInformation("Checking logout button is visible");
         return Wait.Until(ExpectedConditions.ElementIsVisible(_logoutButton)) != null;
     }
 

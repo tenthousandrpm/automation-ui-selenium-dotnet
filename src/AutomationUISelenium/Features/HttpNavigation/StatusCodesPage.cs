@@ -15,6 +15,7 @@ public class StatusCodesPage : BasePage
 
     public StatusCodePage ClickStatusCode(int code)
     {
+        Logger.LogInformation("Clicking status code link: {Code}", code);
         Wait.Until(ExpectedConditions.ElementToBeClickable(By.LinkText(code.ToString()))).Click();
         return new StatusCodePage(Driver);
     }

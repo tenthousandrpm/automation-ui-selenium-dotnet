@@ -16,11 +16,13 @@ public class DropdownPage : BasePage
 
     public void SelectOption(string option)
     {
+        Logger.LogInformation("Selecting option: {Option}", option);
         new SelectElement(Driver.FindElement(_dropdown)).SelectByText(option);
     }
 
     public string GetSelectedOption()
     {
+        Logger.LogInformation("Getting selected option");
         return new SelectElement(Driver.FindElement(_dropdown)).SelectedOption.Text;
     }
 }

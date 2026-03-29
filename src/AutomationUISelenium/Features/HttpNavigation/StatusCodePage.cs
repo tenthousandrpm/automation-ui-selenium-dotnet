@@ -15,6 +15,7 @@ public class StatusCodePage : BasePage
 
     public string GetMessage()
     {
+        Logger.LogInformation("Getting status code page message");
         return Wait.Until(ExpectedConditions.ElementIsVisible(_message)).Text;
     }
 }

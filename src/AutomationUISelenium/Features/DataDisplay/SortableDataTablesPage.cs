@@ -19,6 +19,7 @@ public class SortableDataTablesPage : BasePage
 
     public Dictionary<string, string> GetRow(string lookupColumn, string lookupValue)
     {
+        Logger.LogInformation("Getting row where {Column} = {Value}", lookupColumn, lookupValue);
         var headers = Driver.FindElements(_table1Headers)
             .Select(th => th.Text)
             .ToList();

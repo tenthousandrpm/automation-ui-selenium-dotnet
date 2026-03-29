@@ -1,3 +1,4 @@
+using System;
 using OpenQA.Selenium;
 using SeleniumExtras.WaitHelpers;
 using AutomationUISelenium.Core;
@@ -24,6 +25,7 @@ public class NestedFramesPage : BasePage
     /// </summary>
     public string GetFrameText(params string[] frameChain)
     {
+        Logger.LogInformation("Getting text from frame chain: {FrameChain}", string.Join(" > ", frameChain));
         Driver.SwitchTo().DefaultContent();
         foreach (var frame in frameChain)
             Driver.SwitchTo().Frame(frame);

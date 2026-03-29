@@ -16,17 +16,20 @@ public class ContextMenuPage : BasePage
 
     public void RightClick()
     {
+        Logger.LogInformation("Right-clicking hot spot");
         var hotSpot = Driver.FindElement(_hotSpot);
         new Actions(Driver).ContextClick(hotSpot).Perform();
     }
 
     public string GetAlertText()
     {
+        Logger.LogInformation("Getting alert text");
         return Wait.Until(ExpectedConditions.AlertIsPresent()).Text;
     }
 
     public void DismissAlert()
     {
+        Logger.LogInformation("Dismissing alert");
         Driver.SwitchTo().Alert().Dismiss();
     }
 }

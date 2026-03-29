@@ -16,11 +16,13 @@ public class DynamicLoadingPage : BasePage
 
     public void ClickStart()
     {
+        Logger.LogInformation("Clicking Start button");
         Driver.FindElement(_startButton).Click();
     }
 
     public string GetFinishText()
     {
+        Logger.LogInformation("Waiting for and getting finish text");
         return Wait.Until(ExpectedConditions.ElementIsVisible(_finishText)).Text;
     }
 }

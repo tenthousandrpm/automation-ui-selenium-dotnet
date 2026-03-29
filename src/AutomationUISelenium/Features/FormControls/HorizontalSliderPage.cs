@@ -16,6 +16,7 @@ public class HorizontalSliderPage : BasePage
 
     public void SetValue(double value)
     {
+        Logger.LogInformation("Setting slider value to {Value}", value);
         var slider = Driver.FindElement(_slider);
         slider.SendKeys(Keys.Home);
 
@@ -26,6 +27,7 @@ public class HorizontalSliderPage : BasePage
 
     public string GetDisplayedValue()
     {
+        Logger.LogInformation("Getting displayed slider value");
         return Wait.Until(ExpectedConditions.ElementIsVisible(_valueDisplay)).Text;
     }
 }

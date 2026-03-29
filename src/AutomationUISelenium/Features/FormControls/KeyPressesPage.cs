@@ -16,11 +16,13 @@ public class KeyPressesPage : BasePage
 
     public void SendKey(string key)
     {
+        Logger.LogInformation("Sending key: {Key}", key);
         Driver.FindElement(_input).SendKeys(key);
     }
 
     public string GetResult()
     {
+        Logger.LogInformation("Getting key press result");
         return Wait.Until(d => {
             var text = d.FindElement(_result).Text;
             return text.Length > 0 ? text : null;
