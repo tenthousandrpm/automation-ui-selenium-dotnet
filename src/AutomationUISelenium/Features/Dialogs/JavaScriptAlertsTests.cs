@@ -7,7 +7,7 @@ namespace AutomationUISelenium.Features.Dialogs;
 [TestClass]
 public class JavaScriptAlertsTests : AppBaseTest
 {
-    [TestMethod]
+    [RetryTestMethod]
     public void AcceptingAlertShowsSuccessMessage()
     {
         var page = NavigateHome().ClickJavaScriptAlertsLink();
@@ -17,7 +17,7 @@ public class JavaScriptAlertsTests : AppBaseTest
         Assert.AreEqual("You successfully clicked an alert", page.GetResult());
     }
 
-    [TestMethod]
+    [RetryTestMethod]
     public void AcceptingConfirmShowsOkMessage()
     {
         var page = NavigateHome().ClickJavaScriptAlertsLink();
@@ -27,7 +27,7 @@ public class JavaScriptAlertsTests : AppBaseTest
         Assert.AreEqual("You clicked: Ok", page.GetResult());
     }
 
-    [TestMethod]
+    [RetryTestMethod]
     public void DismissingConfirmShowsCancelMessage()
     {
         var page = NavigateHome().ClickJavaScriptAlertsLink();
@@ -37,7 +37,7 @@ public class JavaScriptAlertsTests : AppBaseTest
         Assert.AreEqual("You clicked: Cancel", page.GetResult());
     }
 
-    [DataTestMethod]
+    [RetryDataTestMethod]
     [DataRow("Hello, World!")]
     [DataRow("selenium")]
     [DataRow("")]

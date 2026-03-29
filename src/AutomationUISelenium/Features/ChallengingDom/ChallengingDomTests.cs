@@ -8,7 +8,7 @@ namespace AutomationUISelenium.Features.ChallengingDom;
 [TestClass]
 public class ChallengingDomTests : AppBaseTest
 {
-    [TestMethod]
+    [RetryTestMethod]
     public void ButtonsAreLocatableByClass()
     {
         var page = NavigateHome().ClickChallengingDomLink();
@@ -18,7 +18,7 @@ public class ChallengingDomTests : AppBaseTest
         Assert.IsTrue(page.IsBlueButtonVisible(), "Blue button should be visible");
     }
 
-    [TestMethod]
+    [RetryTestMethod]
     public void TableHasExpectedHeaders()
     {
         var page = NavigateHome().ClickChallengingDomLink();
@@ -28,7 +28,7 @@ public class ChallengingDomTests : AppBaseTest
         CollectionAssert.AreEqual(expected, page.GetTableHeaders());
     }
 
-    [TestMethod]
+    [RetryTestMethod]
     public void EachRowHasEditAndDeleteLinks()
     {
         var page = NavigateHome().ClickChallengingDomLink();

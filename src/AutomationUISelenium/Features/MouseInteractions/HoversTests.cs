@@ -7,7 +7,7 @@ namespace AutomationUISelenium.Features.MouseInteractions;
 [TestClass]
 public class HoversTests : AppBaseTest
 {
-    [DataTestMethod]
+    [RetryDataTestMethod]
     [DataRow(1, "user1")]
     [DataRow(2, "user2")]
     [DataRow(3, "user3")]

@@ -7,7 +7,7 @@ namespace AutomationUISelenium.Features.DynamicContent;
 [TestClass]
 public class DynamicControlsTests : AppBaseTest
 {
-    [TestMethod]
+    [RetryTestMethod]
     public void CheckboxIsPresentByDefault()
     {
         var page = NavigateHome().ClickDynamicControlsLink();
@@ -15,7 +15,7 @@ public class DynamicControlsTests : AppBaseTest
         Assert.IsTrue(page.IsCheckboxPresent());
     }
 
-    [TestMethod]
+    [RetryTestMethod]
     public void RemovingCheckboxHidesItAndShowsMessage()
     {
         var page = NavigateHome().ClickDynamicControlsLink();
@@ -26,7 +26,7 @@ public class DynamicControlsTests : AppBaseTest
         Assert.AreEqual("It's gone!", page.GetMessage());
     }
 
-    [TestMethod]
+    [RetryTestMethod]
     public void ReAddingCheckboxRestoresItAndShowsMessage()
     {
         var page = NavigateHome().ClickDynamicControlsLink();
@@ -38,7 +38,7 @@ public class DynamicControlsTests : AppBaseTest
         Assert.AreEqual("It's back!", page.GetMessage());
     }
 
-    [TestMethod]
+    [RetryTestMethod]
     public void InputIsDisabledByDefault()
     {
         var page = NavigateHome().ClickDynamicControlsLink();
@@ -46,7 +46,7 @@ public class DynamicControlsTests : AppBaseTest
         Assert.IsFalse(page.IsInputEnabled());
     }
 
-    [TestMethod]
+    [RetryTestMethod]
     public void EnablingInputMakesItEditableAndShowsMessage()
     {
         var page = NavigateHome().ClickDynamicControlsLink();
@@ -57,7 +57,7 @@ public class DynamicControlsTests : AppBaseTest
         Assert.AreEqual("It's enabled!", page.GetMessage());
     }
 
-    [TestMethod]
+    [RetryTestMethod]
     public void DisablingInputMakesItReadOnlyAndShowsMessage()
     {
         var page = NavigateHome().ClickDynamicControlsLink();

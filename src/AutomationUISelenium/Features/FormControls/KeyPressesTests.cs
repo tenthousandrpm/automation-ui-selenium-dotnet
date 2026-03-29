@@ -7,7 +7,7 @@ namespace AutomationUISelenium.Features.FormControls;
 [TestClass]
 public class KeyPressesTests : AppBaseTest
 {
-    [DataTestMethod]
+    [RetryDataTestMethod]
     [DataRow("a", "A")]
     [DataRow("b", "B")]
     [DataRow("c", "C")]

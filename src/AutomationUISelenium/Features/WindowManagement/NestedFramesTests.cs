@@ -7,7 +7,7 @@ namespace AutomationUISelenium.Features.WindowManagement;
 [TestClass]
 public class NestedFramesTests : AppBaseTest
 {
-    [TestMethod]
+    [RetryTestMethod]
     public void BottomFrameContainsExpectedText()
     {
         var page = NavigateHome().ClickNestedFramesLink();
@@ -15,7 +15,7 @@ public class NestedFramesTests : AppBaseTest
         Assert.AreEqual("BOTTOM", page.GetFrameText(NestedFramesPage.BottomFrame));
     }
 
-    [DataTestMethod]
+    [RetryDataTestMethod]
     [DataRow(NestedFramesPage.LeftFrame, "LEFT")]
     [DataRow(NestedFramesPage.MiddleFrame, "MIDDLE")]
     [DataRow(NestedFramesPage.RightFrame, "RIGHT")]

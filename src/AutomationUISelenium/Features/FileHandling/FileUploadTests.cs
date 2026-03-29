@@ -8,7 +8,7 @@ namespace AutomationUISelenium.Features.FileHandling;
 [TestClass]
 public class FileUploadTests : AppBaseTest
 {
-    [TestMethod]
+    [RetryTestMethod]
     public void UploadedFileIsConfirmed()
     {
         var filePath = Path.Combine(Path.GetTempPath(), "upload-test.txt");

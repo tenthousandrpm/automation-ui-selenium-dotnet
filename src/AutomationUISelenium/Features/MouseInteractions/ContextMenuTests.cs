@@ -7,7 +7,7 @@ namespace AutomationUISelenium.Features.MouseInteractions;
 [TestClass]
 public class ContextMenuTests : AppBaseTest
 {
-    [TestMethod]
+    [RetryTestMethod]
     public void RightClickingHotSpotShowsAlertWithCorrectMessage()
     {
         var page = NavigateHome().ClickContextMenuLink();

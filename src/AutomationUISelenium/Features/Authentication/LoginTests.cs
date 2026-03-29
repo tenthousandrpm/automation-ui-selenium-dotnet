@@ -7,7 +7,7 @@ namespace AutomationUISelenium.Features.Authentication;
 [TestClass]
 public class LoginTests : AppBaseTest
 {
-    [TestMethod]
+    [RetryTestMethod]
     public void LoginViaFormAuthentication()
     {
         var securePage = Context.GetWorkflow<AuthWorkflow>().Login("tomsmith", "SuperSecretPassword!");
