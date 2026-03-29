@@ -5,4 +5,4 @@ COPY src/ ./src/
 
 RUN dotnet restore src/AutomationUISelenium/AutomationUISelenium.csproj
 
-ENTRYPOINT ["dotnet", "test", "src/AutomationUISelenium/AutomationUISelenium.csproj", "--no-restore", "-v", "normal"]
+ENTRYPOINT ["dotnet", "test", "src/AutomationUISelenium/AutomationUISelenium.csproj", "--no-restore", "-v", "normal", "--logger", "trx;LogFileName=results.trx", "--results-directory", "/app/reports"]

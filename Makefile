@@ -7,6 +7,7 @@ test:
 	@for browser in $(BROWSERS); do \
 		echo "--- Running tests in $$browser ---"; \
 		BROWSER=$$browser dotnet test src/AutomationUISelenium/AutomationUISelenium.csproj \
+			--logger "trx;LogFileName=results.trx" --results-directory reports \
 			$(if $(FILTER),--filter "$(FILTER)"); \
 	done
 

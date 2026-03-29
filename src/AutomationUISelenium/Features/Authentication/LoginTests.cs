@@ -1,0 +1,19 @@
+using AutomationUISelenium.Core;
+using AutomationUISelenium.Features;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
+
+namespace AutomationUISelenium.Features.Authentication;
+
+[TestClass]
+public class LoginTests : AppBaseTest
+{
+    [TestMethod]
+    public void LoginViaFormAuthentication()
+    {
+        var securePage = Context.GetWorkflow<AuthWorkflow>().Login("tomsmith", "SuperSecretPassword!");
+
+        StringAssert.Contains(securePage.CurrentUrl, "/secure");
+        StringAssert.Contains(securePage.GetFlashMessage(), "You logged into a secure area!");
+        Assert.IsTrue(securePage.IsLogoutButtonVisible(), "Logout button should be visible");
+    }
+}
