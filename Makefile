@@ -6,21 +6,32 @@ _FILTER = $(if $(CATEGORY),TestCategory=$(CATEGORY),$(FILTER))
 
 .PHONY: test test-local
 
+# Both commands run every browser, even after one fails, and exit with an error if any failed.
+# Each browser has its own folder in reports/.
+
 # Runs in Docker, as the current user so that the reports are not owned by root.
 test:
-	@for browser in $(BROWSERS); do \
+	@failed=; \
+	for browser in $(BROWSERS); do \
 		echo "--- Running tests in $$browser ---"; \
-		docker compose up -d --wait $$browser; \
-		BROWSER=$$browser docker compose run --build --rm --user "$$(id -u):$$(id -g)" tests \
-			$(if $(_FILTER),--filter "$(_FILTER)"); \
+		mkdir -p reports/$$browser; \
+		docker compose up -d --wait $$browser \
+			&& BROWSER=$$browser docker compose run --build --rm --user "$$(id -u):$$(id -g)" tests \
+				$(if $(_FILTER),--filter "$(_FILTER)") \
+			|| failed="$$failed $$browser"; \
 		docker compose stop $$browser; \
-	done
+	done; \
+	if [ -n "$$failed" ]; then echo "--- Failed in:$$failed ---"; exit 1; fi
 
 # Runs on this machine: needs the .NET 8 SDK and the browser.
 test-local:
-	@for browser in $(BROWSERS); do \
+	@failed=; \
+	for browser in $(BROWSERS); do \
 		echo "--- Running tests in $$browser (local) ---"; \
-		BROWSER=$$browser dotnet test src/AutomationUISelenium/AutomationUISelenium.csproj \
-			--logger "trx;LogFileName=results.trx" --results-directory reports \
-			$(if $(_FILTER),--filter "$(_FILTER)"); \
-	done
+		BROWSER=$$browser REPORTSDIR="$(CURDIR)/reports/$$browser" \
+			dotnet test src/AutomationUISelenium/AutomationUISelenium.csproj \
+			--logger "trx;LogFileName=results.trx" --results-directory reports/$$browser \
+			$(if $(_FILTER),--filter "$(_FILTER)") \
+			|| failed="$$failed $$browser"; \
+	done; \
+	if [ -n "$$failed" ]; then echo "--- Failed in:$$failed ---"; exit 1; fi
