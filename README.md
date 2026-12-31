@@ -152,7 +152,7 @@ Without Docker, use `make test-local`. It needs the .NET 8 SDK and the browser y
     make test-local                                  # Chrome, all tests
     make test-local BROWSERS=firefox                 # Firefox, all tests
 
-Each browser has its own report, for example `reports/chrome/index.html`. If a test fails or a browser doesn't start, the other browsers still run, and the command ends with an error that names the ones that failed.
+Each browser has its own report, for example `reports/chrome/index.html`. If a test fails or a browser doesn't start, the other browsers still run, and the command ends with an error that names the ones that failed. If the test site doesn't start, no tests run.
 
 VNC ports for watching a Docker run live (no password):
 
@@ -164,7 +164,7 @@ VNC ports for watching a Docker run live (no password):
 
 The tests use [the-internet](https://github.com/saucelabs/the-internet), an open source website made for practising test automation. `make test` starts a copy of it on your machine and waits until it is ready, so the tests don't depend on the public website.
 
-To test another address, set `BASEURL`. It must be an address that the browser can reach from inside Docker, so `localhost` won't work:
+To test another address, set `BASEURL` (in capitals), and the copy won't start. It must be an address that the browser can reach from inside Docker, so `localhost` won't work:
 
     make test BASEURL=https://the-internet.herokuapp.com/
 
@@ -172,7 +172,7 @@ To test another address, set `BASEURL`. It must be an address that the browser c
 
 The site has a fixed version, so it doesn't change on its own. To update it:
 
-1. Find the newest version in the [list of tags](https://github.com/saucelabs/the-internet/tags), and copy the full 40-character commit ID that it links to.
+1. Find the highest version number in the [list of tags](https://github.com/saucelabs/the-internet/tags), and copy the full 40-character commit ID that it links to.
 2. In `docker-compose.yml`, under `site:`, replace the ID after the `#`, and the version number in the comment above it.
 3. Run `make test BROWSERS="chrome firefox edge"`, which builds the new version. If it ends without an error, all the tests pass on it.
 
