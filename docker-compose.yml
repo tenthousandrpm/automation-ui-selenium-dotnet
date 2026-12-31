@@ -1,6 +1,6 @@
 services:
   chrome:
-    image: selenium/standalone-chrome:latest
+    image: selenium/standalone-chrome:4.55.0-20261212
     ports:
       - "4445:4444"
       - "5901:5900"
@@ -16,7 +16,7 @@ services:
       retries: 5
 
   firefox:
-    image: selenium/standalone-firefox:latest
+    image: selenium/standalone-firefox:4.55.0-20261212
     ports:
       - "4446:4444"
       - "5902:5900"
@@ -32,7 +32,7 @@ services:
       retries: 5
 
   edge:
-    image: selenium/standalone-edge:latest
+    image: selenium/standalone-edge:4.55.0-20261212
     ports:
       - "4447:4444"
       - "5903:5900"

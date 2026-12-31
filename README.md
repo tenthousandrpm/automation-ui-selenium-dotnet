@@ -158,6 +158,14 @@ Report available at `reports/index.html` after the run. VNC ports for watching a
     Firefox: localhost:5902
     Edge:    localhost:5903
 
+**Updating the browsers**
+
+The Chrome, Firefox and Edge images have a fixed version in `docker-compose.yml`, so every machine and CI use the same browsers. They don't update on their own. To update them:
+
+1. Find the newest version in the [Selenium releases](https://github.com/SeleniumHQ/docker-selenium/releases). It looks like `4.55.0-20261212`: the Selenium version, then the release date.
+2. In `docker-compose.yml`, put that version in the three `image:` lines. Use the same one for all three.
+3. Run `make test BROWSERS="chrome firefox edge"`, which downloads the new images, and check that all the tests pass in each browser.
+
 **Configuration**
 
 Settings resolve in priority order: environment variables → `appsettings.local.json` → `appsettings.json`.
