@@ -9,6 +9,7 @@ namespace AutomationUISelenium.Core;
 
 /// <summary>
 /// Checks that tests running at the same time don't share a logger. Needs no browser.
+/// Uses [TestMethod] because a retry could hide the problem.
 /// </summary>
 [TestClass]
 public class TestExecutionContextTests

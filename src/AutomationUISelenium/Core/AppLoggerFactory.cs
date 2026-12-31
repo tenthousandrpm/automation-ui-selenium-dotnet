@@ -7,6 +7,7 @@ namespace AutomationUISelenium.Core;
 /// <summary>
 /// Gives pages and workflows the logger of the test they belong to.
 /// Each test runs on its own thread, so each thread has its own factory.
+/// Tests must not be async: after an await, a test can continue on another thread.
 /// </summary>
 public static class AppLoggerFactory
 {
