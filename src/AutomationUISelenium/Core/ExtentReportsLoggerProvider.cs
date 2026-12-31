@@ -1,15 +1,16 @@
 using System;
+using AventStack.ExtentReports;
 using Microsoft.Extensions.Logging;
 
 namespace AutomationUISelenium.Core;
 
-public class ExtentReportsLoggerProvider : ILoggerProvider
+public class ExtentReportsLoggerProvider(ExtentTest report) : ILoggerProvider
 {
-    public ILogger CreateLogger(string categoryName) => new ExtentReportsLogger(categoryName);
+    public ILogger CreateLogger(string categoryName) => new ExtentReportsLogger(categoryName, report);
     public void Dispose() { }
 }
 
-public class ExtentReportsLogger(string categoryName) : ILogger
+public class ExtentReportsLogger(string categoryName, ExtentTest report) : ILogger
 {
     public IDisposable? BeginScope<TState>(TState state) where TState : notnull => null;
 
@@ -21,19 +22,18 @@ public class ExtentReportsLogger(string categoryName) : ILogger
         if (!IsEnabled(logLevel)) return;
 
         var message = $"[{categoryName}] {formatter(state, exception)}";
-        var test = ReportManager.CurrentTest;
 
         switch (logLevel)
         {
             case LogLevel.Warning:
-                test?.Warning(message);
+                report.Warning(message);
                 break;
             case LogLevel.Error:
             case LogLevel.Critical:
-                test?.Fail(message);
+                report.Fail(message);
                 break;
             default:
-                test?.Info(message);
+                report.Info(message);
                 break;
         }
     }

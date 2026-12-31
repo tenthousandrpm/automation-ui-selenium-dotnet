@@ -34,7 +34,8 @@ Core/
 ├── BaseWorkflow.cs                # Base for workflows: logger
 ├── BaseTest.cs                    # MSTest lifecycle: driver setup, teardown
 ├── TestExecutionContext.cs        # Per-test DI container: pages, workflows, data store
-├── AppLoggerFactory.cs            # Static logger factory initialised per-test via DI
+├── TestExecutionContextTests.cs   # Checks that parallel tests don't share a logger (no browser)
+├── AppLoggerFactory.cs            # Gives pages and workflows the logger of their own test
 ├── ExtentReportsLoggerProvider.cs # Routes ILogger output to ExtentReports
 ├── RetryTestMethodAttribute.cs    # [RetryTestMethod] and [RetryDataTestMethod] attributes
 ├── SmokeAttribute.cs              # [Smoke] test category marker

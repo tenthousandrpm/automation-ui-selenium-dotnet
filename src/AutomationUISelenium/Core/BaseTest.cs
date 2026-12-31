@@ -21,7 +21,7 @@ public abstract class BaseTest
     public void SetUp()
     {
         ReportManager.CreateTest(TestContext.TestName);
-        Context = new TestExecutionContext(TestContext.TestName, CreateDriver());
+        Context = new TestExecutionContext(TestContext.TestName, CreateDriver(), ReportManager.CurrentTest);
     }
 
     private IWebDriver CreateDriver()
