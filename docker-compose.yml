@@ -47,11 +47,21 @@ services:
       timeout: 5s
       retries: 5
 
+  # The site under test, built from its source code at a fixed commit (version 0.90.11).
+  site:
+    build: https://github.com/saucelabs/the-internet.git#738f7a49a0f2dabc00cc47ee1f1a7fe601de2756
+    healthcheck:
+      test: ["CMD", "ruby", "-rnet/http", "-e", "exit Net::HTTP.get_response(URI('http://localhost:5000/')).is_a?(Net::HTTPSuccess)"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
   tests:
     build: .
     environment:
       - BROWSER=${BROWSER:-chrome}
       - SELENIUMHUB=http://${BROWSER:-chrome}:4444/wd/hub
+      - BASEURL=${BASEURL:-http://site:5000/}
       - REPORTSDIR=/app/reports
       - HEADLESS=${HEADLESS:-false}
     volumes:

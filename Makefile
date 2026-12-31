@@ -10,17 +10,19 @@ _FILTER = $(if $(CATEGORY),TestCategory=$(CATEGORY),$(FILTER))
 # Each browser has its own folder in reports/.
 
 # Runs in Docker, as the current user so that the reports are not owned by root.
+# The test site runs in Docker too. --build makes sure it is the version in docker-compose.yml.
 test:
 	@failed=; \
 	for browser in $(BROWSERS); do \
 		echo "--- Running tests in $$browser ---"; \
 		mkdir -p reports/$$browser; \
-		docker compose up -d --wait $$browser \
+		docker compose up -d --build --wait site $$browser \
 			&& BROWSER=$$browser docker compose run --build --rm --user "$$(id -u):$$(id -g)" tests \
 				$(if $(_FILTER),--filter "$(_FILTER)") \
 			|| failed="$$failed $$browser"; \
 		docker compose stop $$browser; \
 	done; \
+	docker compose stop site; \
 	if [ -n "$$failed" ]; then echo "--- Failed in:$$failed ---"; exit 1; fi
 
 # Runs on this machine: needs the .NET 8 SDK and the browser.
