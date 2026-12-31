@@ -166,10 +166,12 @@ To override settings for `make test-local`, create `appsettings.local.json` in `
 
 ```json
 {
-  "Browser": "firefox",
-  "BaseUrl": "https://your-app.com"
+  "BaseUrl": "https://your-app.com",
+  "TimeoutSeconds": 20
 }
 ```
+
+To choose the browser, use `BROWSERS`, for example `make test-local BROWSERS=firefox`. The `make` commands always set it, so `Browser` in this file has no effect on them.
 
 Available settings: `BaseUrl`, `Browser`, `Headless`, `TimeoutSeconds`, `SeleniumHub`, `ReportsDir`.
 
