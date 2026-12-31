@@ -1,5 +1,15 @@
 A C#/.NET 8.0 Selenium UI automation framework built around the Page Object Model pattern. Designed to be maintainable, parallel-safe, and easy to extend.
 
+**Quick start**
+
+You need Git, Make, and Docker with Docker Compose. You don't need .NET or a browser: both run in Docker.
+
+    git clone https://github.com/tenthousandrpm/automation-ui-selenium-dotnet.git
+    cd automation-ui-selenium-dotnet
+    make test
+
+This runs all the tests in Chrome. Open `reports/index.html` afterwards to see the report.
+
 **What you get out of the box**
 
 - Page Object Model with an optional workflow layer for multi-step flows
@@ -129,7 +139,7 @@ Unmarked tests are regression-only and run on pull requests. Smoke tests also ru
 
 **Running tests**
 
-Local (requires local browser drivers):
+In Docker (recommended):
 
     make test                                        # Chrome, all tests
     make test BROWSERS="chrome firefox edge"         # All browsers
@@ -137,14 +147,12 @@ Local (requires local browser drivers):
     make test FILTER="Name=MyTest"                   # Single test
     make test FILTER="ClassName~MyTests"             # All tests in a class
 
-Docker:
+Without Docker, use `make test-local`. It needs the .NET 8 SDK and the browser you are testing with (Chrome by default) installed on your machine. It takes the same options:
 
-    make test-docker                                 # Chrome, all tests
-    make test-docker BROWSERS="chrome firefox edge"  # All browsers
-    make test-docker CATEGORY=Smoke                  # Smoke tests only
-    make test-docker FILTER="Name=MyTest"            # Single test
+    make test-local                                  # Chrome, all tests
+    make test-local BROWSERS=firefox                 # Firefox, all tests
 
-Report available at `reports/index.html` after the run. VNC ports for live observation (no password):
+Report available at `reports/index.html` after the run. VNC ports for watching a Docker run live (no password):
 
     Chrome:  localhost:5901
     Firefox: localhost:5902
@@ -154,14 +162,16 @@ Report available at `reports/index.html` after the run. VNC ports for live obser
 
 Settings resolve in priority order: environment variables → `appsettings.local.json` → `appsettings.json`.
 
-To override locally, create `appsettings.local.json` (gitignored):
+To override settings for `make test-local`, create `appsettings.local.json` in `src/AutomationUISelenium/` (gitignored, and not copied into Docker):
 
 ```json
 {
-  "Browser": "firefox",
-  "BaseUrl": "https://your-app.com"
+  "BaseUrl": "https://your-app.com",
+  "TimeoutSeconds": 20
 }
 ```
+
+To choose the browser, use `BROWSERS`, for example `make test-local BROWSERS=firefox`. The `make` commands always set it, so `Browser` in this file has no effect on them.
 
 Available settings: `BaseUrl`, `Browser`, `Headless`, `TimeoutSeconds`, `SeleniumHub`, `ReportsDir`.
 
