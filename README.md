@@ -164,7 +164,7 @@ The Chrome, Firefox and Edge images have a fixed version in `docker-compose.yml`
 
 1. Find the newest version in the [Selenium releases](https://github.com/SeleniumHQ/docker-selenium/releases). It looks like `4.55.0-20261212`: the Selenium version, then the release date.
 2. In `docker-compose.yml`, put that version in the three `image:` lines. Use the same one for all three.
-3. Run `make test BROWSERS="chrome firefox edge"`, which downloads the new images, and check that all the tests pass in each browser.
+3. Run `make test BROWSERS="chrome firefox edge"`, which downloads the new images. Check in the terminal that `Passed` equals `Total tests` for each browser: the report only shows the last one.
 
 **Configuration**
 
