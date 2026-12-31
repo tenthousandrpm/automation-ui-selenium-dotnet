@@ -22,13 +22,14 @@ public class TestExecutionContext : IDisposable
 
     public IWebDriver Driver { get; }
     public string TestName { get; }
-    public static ExtentTest Report => ReportManager.CurrentTest;
+    public ExtentTest Report { get; }
     public Dictionary<string, object?> Data { get; } = [];
 
-    public TestExecutionContext(string testName, IWebDriver driver)
+    public TestExecutionContext(string testName, IWebDriver driver, ExtentTest report)
     {
         TestName = testName;
         Driver = driver;
+        Report = report;
 
         var services = new ServiceCollection();
         services.AddSingleton(driver);
@@ -36,7 +37,7 @@ public class TestExecutionContext : IDisposable
         {
             builder.SetMinimumLevel(Microsoft.Extensions.Logging.LogLevel.Information);
             builder.AddConsole();
-            builder.AddProvider(new ExtentReportsLoggerProvider());
+            builder.AddProvider(new ExtentReportsLoggerProvider(report));
         });
 
         foreach (var type in _pageAndWorkflowTypes)
