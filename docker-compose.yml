@@ -55,4 +55,4 @@ services:
       - REPORTSDIR=/app/reports
       - HEADLESS=${HEADLESS:-false}
     volumes:
-      - ./reports:/app/reports
+      - ./reports/${BROWSER:-chrome}:/app/reports

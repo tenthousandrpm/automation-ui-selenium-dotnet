@@ -26,7 +26,7 @@ jobs:
         uses: dorny/test-reporter@v1
         with:
           name: Smoke Results
-          path: reports/*.trx
+          path: reports/**/*.trx
           reporter: dotnet-trx
 
       - name: Upload report
@@ -57,7 +57,7 @@ jobs:
         uses: dorny/test-reporter@v1
         with:
           name: Regression Results
-          path: reports/*.trx
+          path: reports/**/*.trx
           reporter: dotnet-trx
 
       - name: Upload report

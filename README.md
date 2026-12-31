@@ -8,7 +8,7 @@ You need Git, Make, and Docker with Docker Compose. You don't need .NET or a bro
     cd automation-ui-selenium-dotnet
     make test
 
-This runs all the tests in Chrome. Open `reports/index.html` afterwards to see the report.
+This runs all the tests in Chrome. Open `reports/chrome/index.html` afterwards to see the report.
 
 **What you get out of the box**
 
@@ -152,7 +152,9 @@ Without Docker, use `make test-local`. It needs the .NET 8 SDK and the browser y
     make test-local                                  # Chrome, all tests
     make test-local BROWSERS=firefox                 # Firefox, all tests
 
-Report available at `reports/index.html` after the run. VNC ports for watching a Docker run live (no password):
+Each browser has its own report, for example `reports/chrome/index.html`. If a test fails or a browser doesn't start, the other browsers still run, and the command ends with an error that names the ones that failed.
+
+VNC ports for watching a Docker run live (no password):
 
     Chrome:  localhost:5901
     Firefox: localhost:5902
@@ -164,7 +166,7 @@ The Chrome, Firefox and Edge images have a fixed version in `docker-compose.yml`
 
 1. Find the newest version in the [Selenium releases](https://github.com/SeleniumHQ/docker-selenium/releases). It looks like `4.55.0-20261212`: the Selenium version, then the release date.
 2. In `docker-compose.yml`, put that version in the three `image:` lines. Use the same one for all three.
-3. Run `make test BROWSERS="chrome firefox edge"`, which downloads the new images. Check in the terminal that `Passed` equals `Total tests` for each browser: the report only shows the last one.
+3. Run `make test BROWSERS="chrome firefox edge"`, which downloads the new images. If it ends without an error, all the tests pass in each browser.
 
 **Configuration**
 
@@ -179,7 +181,7 @@ To override settings for `make test-local`, create `appsettings.local.json` in `
 }
 ```
 
-To choose the browser, use `BROWSERS`, for example `make test-local BROWSERS=firefox`. The `make` commands always set it, so `Browser` in this file has no effect on them.
+To choose the browser, use `BROWSERS`, for example `make test-local BROWSERS=firefox`. The `make` commands always set the browser and the reports folder, so `Browser` and `ReportsDir` in this file have no effect on them.
 
 Available settings: `BaseUrl`, `Browser`, `Headless`, `TimeoutSeconds`, `SeleniumHub`, `ReportsDir`.
 
