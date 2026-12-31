@@ -2,13 +2,13 @@ A C#/.NET 8.0 Selenium UI automation framework built around the Page Object Mode
 
 **Quick start**
 
-You need Git, Make, and Docker with Docker Compose. You don't need .NET or a browser: both run in Docker.
+You need Git, Make, and Docker with Docker Compose. You don't need .NET or a browser: both run in Docker, and so does the website being tested.
 
     git clone https://github.com/tenthousandrpm/automation-ui-selenium-dotnet.git
     cd automation-ui-selenium-dotnet
     make test
 
-This runs all the tests in Chrome. Open `reports/chrome/index.html` afterwards to see the report.
+This runs all the tests in Chrome. The first run takes a few minutes longer, because it downloads the browser and builds the website. Open `reports/chrome/index.html` afterwards to see the report.
 
 **What you get out of the box**
 
@@ -152,13 +152,29 @@ Without Docker, use `make test-local`. It needs the .NET 8 SDK and the browser y
     make test-local                                  # Chrome, all tests
     make test-local BROWSERS=firefox                 # Firefox, all tests
 
-Each browser has its own report, for example `reports/chrome/index.html`. If a test fails or a browser doesn't start, the other browsers still run, and the command ends with an error that names the ones that failed.
+Each browser has its own report, for example `reports/chrome/index.html`. If a test fails or a browser doesn't start, the other browsers still run, and the command ends with an error that names the ones that failed. If the test site doesn't start, no tests run.
 
 VNC ports for watching a Docker run live (no password):
 
     Chrome:  localhost:5901
     Firefox: localhost:5902
     Edge:    localhost:5903
+
+**The test site**
+
+The tests use [the-internet](https://github.com/saucelabs/the-internet), an open source website made for practising test automation. `make test` starts a copy of it on your machine and waits until it is ready, so the tests don't depend on the public website.
+
+To test another address, set `BASEURL` (in capitals), and the copy won't start. It must be an address that the browser can reach from inside Docker, so `localhost` won't work:
+
+    make test BASEURL=https://the-internet.herokuapp.com/
+
+`make test-local` doesn't start the copy. It uses the public website, unless you change `BaseUrl` (see Configuration below).
+
+The site has a fixed version, so it doesn't change on its own. To update it:
+
+1. Find the highest version number in the [list of tags](https://github.com/saucelabs/the-internet/tags), and copy the full 40-character commit ID that it links to.
+2. In `docker-compose.yml`, under `site:`, replace the ID after the `#`, and the version number in the comment above it.
+3. Run `make test BROWSERS="chrome firefox edge"`, which builds the new version. If it ends without an error, all the tests pass on it.
 
 **Updating the browsers**
 
